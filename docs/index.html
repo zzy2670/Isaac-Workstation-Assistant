@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isaac Sim 语言引导的移动操作工位助手 · zzy2670</title>
+  <meta name="description" content="在 Isaac Sim 5.1 中对照房间全景、台面俯视、腕部图像与 60 Hz 物理轨迹，观察语言指令如何影响抓取目标、底盘绕行和桌边交付。">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="zh-CN" href="index.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong><span aria-hidden="true">◩</span> 工位助手</strong>
+    <nav>
+      <a lang="en" href="en.html">English</a>
+      <button id="theme" type="button" aria-pressed="false">深色模式</button>
+      <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+<h1>语言引导的移动操作工位系统</h1>
+<p>Isaac-Workstation-Assistant 是一套运行于 NVIDIA Isaac Sim 5.1 的语言引导移动操作工位系统。Clearpath Ridgeback 全向底盘搭载 7 自由度 Franka Emika Panda 机械臂，根据语音或文本指令在取物桌和交付桌之间运送物品。</p><p>系统以 60 Hz 推进物理仿真。六组闭环试验均通过放置与撤离检查，其中四组带杯运输的杯身峰值倾角为 0.360°–0.373°。</p>
+<div class="showcase">
+<figure><video autoplay muted loop playsinline preload="auto" controls src="media/demo.mp4" width="1280" height="720"></video>
+<figcaption><a href="media/demo.mp4">全景仿真视频 · 60 秒</a></figcaption></figure>
+<figure><a class="expand motion" href="media/hero_isaac_hri_zh.gif"><img alt="房间全景与局部操作同步显示取物、绕行和清障过程" height="520" src="media/hero_isaac_hri_zh.gif" width="960"/></a><figcaption><a href="viewer/index.html">三视角回放 · 153 帧</a></figcaption></figure>
+</div>
+
+
+
+<h2>系统架构与工位全景布局</h2>
+<p>视觉语言模型（VLM）根据指令和相机画面确定操作对象、容器和目的地。对话模块保留待执行订单，控制器在发车前核对修订号，再将目标映射到标定好的抓取位姿。</p>
+<p>底盘规划器从场景碰撞几何构建地图。机械臂控制器按当前底座位姿求解逆运动学。评测器从仿真中读取刚体位姿、夹爪开度和接触状态，独立判定交付结果。</p>
+<figure><a class="expand" href="media/fig1_embodied_workstation_architecture_zh.png"><img alt="图 1 工位全景与控制流程。主图为 T4 L02，白板插图取自 T5" height="2670" src="media/fig1_embodied_workstation_architecture_zh.png" width="3000"/></a><figcaption>图 1 工位全景与控制流程。主图为 T4 L02，白板插图取自 T5<a href="media/fig1_embodied_workstation_architecture_zh.svg">SVG</a></figcaption></figure>
+<h3>场景文件与相机</h3>
+<p><a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/scenes/README.md">场景目录</a>包含四套布局的 USDA 文本文件、相机参数和机器人资产挂载说明。带相机的场景保留录制时的入口文件名。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>布局</th>
+<th>基础场景</th>
+<th>带相机的入口</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L01</td>
+<td><code>L01_cart.usda</code></td>
+<td><code>L01_with_cameras.usda</code></td>
+<td>T4 推车绕行</td>
+</tr>
+<tr>
+<td>L02</td>
+<td><code>L02_chair.usda</code></td>
+<td><code>scene_with_cameras.usda</code></td>
+<td>推车与办公椅，T1、T2、T4 及 T3 运行入口</td>
+</tr>
+<tr>
+<td>L03</td>
+<td><code>L03_blocked.usda</code></td>
+<td><code>L03_with_cameras.usda</code></td>
+<td>T5 白板阻断与清障</td>
+</tr>
+<tr>
+<td>L04</td>
+<td><code>L04_plated.usda</code></td>
+<td><code>L04_with_cameras.usda</code></td>
+<td>香蕉已在盘内，用于单独检查带盘运输</td>
+</tr>
+</tbody>
+</table></div>
+<p>T3 的原始记录以任务名索引。复现完整操作时从香蕉与蓝盘分离的状态开始，装盘后才进入带载运输阶段。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>相机</th>
+<th>观测范围</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>overview</code></td>
+<td>房间全景</td>
+<td>比较底盘路径、障碍物位置与两端停靠点</td>
+</tr>
+<tr>
+<td><code>front</code></td>
+<td>台面斜俯视</td>
+<td>区分同类物体的颜色，观察放置位置</td>
+</tr>
+<tr>
+<td><code>wrist</code></td>
+<td>随末端移动的正交视图</td>
+<td>观察夹指、杯柄和盘沿的相对位置</td>
+</tr>
+</tbody>
+</table></div>
+<p>腕部虚拟相机位于工具中心点（TCP）上方 0.50 m，视场覆盖 0.45 m × 0.3375 m。三路图像按仿真步配对，语言模型读取其中的台面与腕部 RGB 图像。</p>
+<h3>五项任务的全景与操作关键帧</h3>
+<figure><a class="expand" href="media/fig6_five_scenarios_panoramic_matrix_zh.png"><img alt="图 6 T1 蓝杯消歧送达、T2 改取粉色荧光笔、T3 香蕉装盘与整盘送达、T4 两种布局绕行、T5 白板清障" height="3600" src="media/fig6_five_scenarios_panoramic_matrix_zh.png" width="2680"/></a><figcaption>图 6 T1 蓝杯消歧送达、T2 改取粉色荧光笔、T3 香蕉装盘与整盘送达、T4 两种布局绕行、T5 白板清障<a href="media/fig6_five_scenarios_panoramic_matrix_zh.svg">SVG</a></figcaption></figure>
+<h2>对话消歧与发车前订单版本控制</h2>
+<p>文本指令直接进入对话模块。语音输入由 <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/asr.py">faster-whisper 接口</a>在本地转写，参数 <code>zh</code> 和 <code>en</code> 分别指定中文和英文。基准试验使用预录普通话。</p>
+<p>每一轮请求包含最新指令、对话历史、上一轮待执行订单和当前两幅图像。<a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/configs/decision.schema.json">决策格式</a>规定以下九个必填字段，尚未确定的字符串槽位留空。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>JSON 字段</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>string</td>
+<td><code>needs_clarification</code>、<code>ready</code>、<code>not_found</code>、<code>wait</code> 或 <code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>intent</code></td>
+<td>string</td>
+<td>直接送达或先装盘再送达</td>
+</tr>
+<tr>
+<td><code>target_kind</code></td>
+<td>string</td>
+<td>杯子、荧光笔或香蕉等目标类别</td>
+</tr>
+<tr>
+<td><code>target_color</code></td>
+<td>string</td>
+<td>目标物颜色</td>
+</tr>
+<tr>
+<td><code>container_color</code></td>
+<td>string</td>
+<td>T3 所选盘子的颜色</td>
+</tr>
+<tr>
+<td><code>destination</code></td>
+<td>string</td>
+<td>桌边标记交付区 <code>D</code></td>
+</tr>
+<tr>
+<td><code>revision</code></td>
+<td>integer</td>
+<td>待执行订单的非负修订号</td>
+</tr>
+<tr>
+<td><code>assistant_message</code></td>
+<td>string</td>
+<td>追问或确认语句</td>
+</tr>
+<tr>
+<td><code>should_execute</code></td>
+<td>boolean</td>
+<td>是否允许下发本轮指令</td>
+</tr>
+</tbody>
+</table></div>
+<h3>T1 颜色消歧与记忆复用</h3>
+<p>蓝杯和白杯同时出现在台面上。首轮决策保留目的地 <code>D</code>，并追问杯子颜色。用户补充蓝色后，系统在修订号 0 下填入 <code>target_color</code>。</p>
+<p>随后询问杯子颜色时，系统从当前对话中读出 <code>blue</code>，该次查询的 <code>should_execute</code> 为 <code>false</code>。</p>
+<h3>T2 发车前改单</h3>
+<p>黄色荧光笔已满足发车条件。用户改选粉色时，订单更新为 <code>revision: 0 → 1</code>。<a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/dialogue.py">下发函数</a>在同一把锁内比较修订号，检查 <code>ready</code>、执行许可和必需槽位，再锁定订单。此时持有修订号 0 的请求会被拒绝。</p>
+<figure><a class="expand motion" href="media/revision_guard_pickup_zh.gif"><img alt="T2 改单后夹爪抓取粉色荧光笔" height="540" src="media/revision_guard_pickup_zh.gif" width="960"/></a><figcaption>T2 改单后夹爪抓取粉色荧光笔</figcaption></figure>
+<p>60 Hz 位置记录显示，粉色笔峰值抬升 <strong>176.17 mm</strong>。以黄色笔初始位置为基准，其最大位移与最终残余位移均为 <strong>0.0003424 mm</strong>，低于 0.001 mm。</p>
+<figure><a class="expand" href="media/fig2_dialogue_revision_and_zero_disturbance_zh.png"><img alt="图 2 订单状态转移、粉色笔轨迹与黄色笔位移" height="2370" src="media/fig2_dialogue_revision_and_zero_disturbance_zh.png" width="3000"/></a><figcaption>图 2 订单状态转移、粉色笔轨迹与黄色笔位移<a href="media/fig2_dialogue_revision_and_zero_disturbance_zh.svg">SVG</a></figcaption></figure>
+<h2>构型空间栅格导航与受阻恢复</h2>
+<p><a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/navigation.py">导航器</a>按障碍物的高度区间筛选与其重叠的机器人连杆包围盒，将这些包围盒的水平范围和 25 mm 安全余量计入障碍物膨胀距离。</p>
+<p><a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/grid.py">A* 规划器</a>在分辨率为 5 cm 的八邻域占据栅格上搜索。连接路径点时，规划器检查整段直线是否与膨胀后的矩形相交。</p>
+<h3>T4 空载去程与带载返程</h3>
+<p>L01 中，底盘绕过推车前往取物桌。L02 增加办公椅后，可通行区域随之缩小。两套布局均分别规划空载去程和带杯返程，返程终点由交付时机械臂的工作位置决定。</p>
+<figure><a class="expand motion" href="media/panorama_navigation_recovery_zh.gif"><img alt="推车和办公椅绕行与白板移开时的在线重规划" height="520" src="media/panorama_navigation_recovery_zh.gif" width="960"/></a><figcaption>推车和办公椅绕行与白板移开时的在线重规划</figcaption></figure>
+<h3>T5 白板清障时序</h3>
+<p>仿真脚本模拟人员沿 X 轴移开白板。底盘等待期间，控制器反复更新白板的碰撞边界并重新搜索路径。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">物理步</th>
+<th>观测与控制动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">12</td>
+<td>白板封堵通道，初次搜索无可行路径</td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td>助手语音求助，底盘继续等待</td>
+</tr>
+<tr>
+<td style="text-align:right">219</td>
+<td>白板已平移约 3.117 m，栅格重检找到可行路径</td>
+</tr>
+<tr>
+<td style="text-align:right">223</td>
+<td>底盘开始沿新路径移动</td>
+</tr>
+<tr>
+<td style="text-align:right">236</td>
+<td>白板停稳</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="expand" href="media/fig3_grid_astar_navigation_and_recovery_zh.png"><img alt="图 3 两套 T4 地图的往返路径与 T5 通道恢复过程" height="2400" src="media/fig3_grid_astar_navigation_and_recovery_zh.png" width="3000"/></a><figcaption>图 3 两套 T4 地图的往返路径与 T5 通道恢复过程<a href="media/fig3_grid_astar_navigation_and_recovery_zh.svg">SVG</a></figcaption></figure>
+<h2>多阶段操作与三视角运动对齐</h2>
+<h3>杯柄抓取与带载控制</h3>
+<p><a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/manipulation_contacts.py">接触记录器</a>按碰撞体名称区分杯柄和杯身，过滤冲量接近零的接触点。杯柄抓取检查要求左右夹指同时接触杯柄至少连续 18 步，带载行驶期间的双指接触覆盖率至少为 95%，夹持时不得接触杯身。</p>
+<p>固定安装处的碰撞过滤单独处理。程序先验证底盘和机械臂基座间的固定关节链，再为这对刚体设置过滤关系，保留夹指与物体之间的接触。</p>
+<p>机械臂根据目标位姿求解关节角。五次多项式插值使轨迹两端的速度和加速度均为零。底盘分段运动时，控制器按速度和加速度上限确定每段时长，减小起停时杯身的倾斜。</p>
+<h3>T3 香蕉装盘与整盘交付</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align:right">物理步</th>
+<th>观测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initial_separated</code></td>
+<td style="text-align:right">6</td>
+<td>香蕉与蓝盘分开放置</td>
+</tr>
+<tr>
+<td><code>banana_place</code></td>
+<td style="text-align:right">1275</td>
+<td>夹爪已抓起香蕉，开始向盘内放置</td>
+</tr>
+<tr>
+<td><code>assembly_verified</code></td>
+<td style="text-align:right">3313</td>
+<td>夹爪撤离，香蕉在盘内获得稳定支撑</td>
+</tr>
+<tr>
+<td><code>plate_grasp</code></td>
+<td style="text-align:right">3319</td>
+<td>机械臂转向盘沿</td>
+</tr>
+<tr>
+<td><code>loaded_room_transport</code></td>
+<td style="text-align:right">5249</td>
+<td>底盘准备带盘返程</td>
+</tr>
+<tr>
+<td><code>workstation_docked</code></td>
+<td style="text-align:right">6531</td>
+<td>机器人停靠交付桌</td>
+</tr>
+</tbody>
+</table></div>
+<p>放置时，控制器用香蕉相对 TCP 的实测偏移修正目标位置。评测器结合盘坐标系下的香蕉轮廓、底面间距及接触记录判断香蕉是否稳定落在盘内。</p>
+<p>香蕉单独抬升 <strong>160.17 mm</strong>，装盘后蓝盘连同香蕉抬升 <strong>201.54 mm</strong>。前者取装盘前的香蕉高度峰值，后者取蓝盘原点相对初始高度的最大增量。</p>
+<h3>相机曝光与物理步</h3>
+<figure><a class="expand motion" href="media/tricamera_navigation_delivery_zh.gif"><img alt="T4 L02 三视角画面、底盘路径与杯身倾角" height="620" src="media/tricamera_navigation_delivery_zh.gif" width="960"/></a><figcaption>T4 L02 三视角画面、底盘路径与杯身倾角</figcaption></figure>
+<p>T4 L02 的动画按物理步更新底盘轨迹与杯身倾角。两次曝光之间，画面保留上一组三视角图像。图像和曲线分别标注采样步。</p>
+<p>图 4 选取 T1 L02 的四个时刻。第 429 步腕部视野受遮挡，第 1916 步可见夹指间的杯柄。第 2813 步底盘仍在取物桌旁，第 6296 步蓝杯已落在交付区。</p>
+<figure><a class="expand" href="media/fig4_tricamera_kinematics_alignment_zh.png"><img alt="图 4 三路图像与 60 Hz 杯身高度、底盘速度曲线" height="3030" src="media/fig4_tricamera_kinematics_alignment_zh.png" width="3000"/></a><figcaption>图 4 三路图像与 60 Hz 杯身高度、底盘速度曲线<a href="media/fig4_tricamera_kinematics_alignment_zh.svg">SVG</a></figcaption></figure>
+<h2>60 Hz 物理基准评测与放置校验</h2>
+<h3>六组闭环试验的分阶段耗时</h3>
+<p>下表以秒为单位，分界点取首次场景观测、带载行驶开始及底盘停靠。取物阶段包含空载去程、等待清障和抓取等操作，停靠后阶段包含放置、撤爪及后续检查。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>试验</th>
+<th style="text-align:right">初始化</th>
+<th style="text-align:right">取物</th>
+<th style="text-align:right">带载行驶</th>
+<th style="text-align:right">停靠后</th>
+<th style="text-align:right">总实耗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 L02</td>
+<td style="text-align:right">17.766</td>
+<td style="text-align:right">46.375</td>
+<td style="text-align:right">24.562</td>
+<td style="text-align:right">43.032</td>
+<td style="text-align:right">131.735</td>
+</tr>
+<tr>
+<td>T2 L02</td>
+<td style="text-align:right">19.094</td>
+<td style="text-align:right">26.562</td>
+<td style="text-align:right">16.594</td>
+<td style="text-align:right">37.109</td>
+<td style="text-align:right">99.359</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">19.688</td>
+<td style="text-align:right">110.391</td>
+<td style="text-align:right">23.250</td>
+<td style="text-align:right">44.828</td>
+<td style="text-align:right">198.157</td>
+</tr>
+<tr>
+<td>T4 L01</td>
+<td style="text-align:right">23.563</td>
+<td style="text-align:right">58.406</td>
+<td style="text-align:right">19.985</td>
+<td style="text-align:right">42.781</td>
+<td style="text-align:right">144.735</td>
+</tr>
+<tr>
+<td>T4 L02</td>
+<td style="text-align:right">24.719</td>
+<td style="text-align:right">49.390</td>
+<td style="text-align:right">27.781</td>
+<td style="text-align:right">45.672</td>
+<td style="text-align:right">147.562</td>
+</tr>
+<tr>
+<td>T5 L03</td>
+<td style="text-align:right">25.969</td>
+<td style="text-align:right">68.000</td>
+<td style="text-align:right">21.406</td>
+<td style="text-align:right">42.781</td>
+<td style="text-align:right">158.156</td>
+</tr>
+</tbody>
+</table></div>
+<p>六组试验总实耗的中位数为 <strong>146.1485 s</strong>，其中已计入初始化和当次模型等待时间。各阶段按实时时钟计算，物理步数除以 60 得到的是仿真时间。</p>
+<h3>模型调用与物理指标</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>试验</th>
+<th style="text-align:right">新增 VLM 调用</th>
+<th style="text-align:right">等待 (s)</th>
+<th style="text-align:right">最大抬升 (mm)</th>
+<th style="text-align:right">带杯峰值倾角</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 L02</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5.625</td>
+<td style="text-align:right">157.76</td>
+<td style="text-align:right">0.363°</td>
+</tr>
+<tr>
+<td>T2 L02</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">19.359</td>
+<td style="text-align:right">176.17</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">24.125</td>
+<td style="text-align:right">201.54</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>T4 L01</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5.218</td>
+<td style="text-align:right">144.23</td>
+<td style="text-align:right">0.360°</td>
+</tr>
+<tr>
+<td>T4 L02</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5.640</td>
+<td style="text-align:right">157.76</td>
+<td style="text-align:right">0.363°</td>
+</tr>
+<tr>
+<td>T5 L03</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">15.813</td>
+<td style="text-align:right">143.88</td>
+<td style="text-align:right">0.373°</td>
+</tr>
+</tbody>
+</table></div>
+<p>9 次新增调用共等待 <strong>75.780 s</strong>。复用的历史对话不计入当次调用。T3 的抬升列取蓝盘高度，倾角列仅统计带杯行驶期间的连续 60 Hz 样本。</p>
+<figure><a class="expand" href="media/fig5_benchmark_timing_and_cup_stability_zh.png"><img alt="图 5 分阶段实耗时间、带载倾角及放置后的采样点" height="2595" src="media/fig5_benchmark_timing_and_cup_stability_zh.png" width="3000"/></a><figcaption>图 5 分阶段实耗时间、带载倾角及放置后的采样点<a href="media/fig5_benchmark_timing_and_cup_stability_zh.svg">SVG</a></figcaption></figure>
+<h3>交付区与稳定性判据</h3>
+<p><a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/evaluation.py">评测器</a>每 6 个物理步采样一次。最后 120 步覆盖 2 s，以 10 Hz 采样并包含首尾两个时刻，共 21 次观测。以下条件须在整个窗口内成立。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交付位置</td>
+<td>物体包围盒的水平投影完全落在世界坐标 X ∈ [−1.51, −1.19] m、Y ∈ [1.20, 1.52] m 内</td>
+</tr>
+<tr>
+<td>桌面支撑</td>
+<td>包围盒底部高度为 0.744–0.775 m</td>
+</tr>
+<tr>
+<td>夹爪撤离</td>
+<td>开度至少 75 mm，TCP 高于物体顶部至少 60 mm</td>
+</tr>
+<tr>
+<td>姿态与位置</td>
+<td>相对终态的位置变化不超过 5 mm，转角不超过 0.05 rad</td>
+</tr>
+<tr>
+<td>杯子</td>
+<td>杯轴与竖直方向夹角不超过 10°</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>香蕉保持在盘内并受支撑，香蕉和蓝盘分别通过位姿检查</td>
+</tr>
+</tbody>
+</table></div>
+<h2>工程结构与运行指南</h2>
+<h3>三视角离线回放</h3>
+<p>直接打开<a href="viewer/index.html">本地回放器</a>。六次试验共 51 组三视角关键帧，合计 153 张图像。回放器每秒显示 5 组，原始仿真步间隔随阶段而变化。</p>
+<ul>
+<li>切换到 T2，比较两轮颜色选择对应的 <code>revision</code> 与 <code>target_color</code>。</li>
+<li>在 T3 时间轴选择 <code>assembly_verified</code>，查看抓盘前香蕉和夹指的位置。</li>
+<li>在 T5 对照通道受阻和恢复去程的全景图，查看白板相对取物桌的位置。</li>
+</ul>
+<h3>离线校验与路径检查</h3>
+<p>在仓库根目录使用 Git 和 Python 3.11 或 3.12。校验脚本运行单元测试、重算归档指标并核对媒体与站点文件。</p>
+<pre><code class="language-sh">python -m pip install numpy scipy Pillow
+python scripts/verify_repo.py
+python scripts/run_episode.py --scene L02 --task T1 --dry-run
+python scripts/run_episode.py --scene L02 --task T2 --dry-run
+python scripts/run_episode.py --scene L02 --task T3 --dry-run
+python scripts/run_episode.py --scene L01 --task T4 --dry-run
+python scripts/run_episode.py --scene L02 --task T4 --dry-run
+python scripts/run_episode.py --scene L03 --task T5 --dry-run
+</code></pre>
+<p><code>--dry-run</code> 读取归档决策和地图，检查任务与布局是否匹配，并输出目标和规划路径。T3 从取物桌开始，T5 同时检查白板移位前的阻断状态。</p>
+<p>启动本地站点后，在浏览器打开 <a href="http://localhost:8000/">localhost:8000</a>。</p>
+<pre><code class="language-sh">python -m http.server 8000 --directory docs
+</code></pre>
+<h3>Isaac Sim 5.1 实时运行</h3>
+<p>按<a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/scenes/README.md">场景说明</a>挂载 NVIDIA 官方资产，保留机器人 USD 及其依赖目录。入口文件应位于以下相对路径。</p>
+<pre><code class="language-text">scenes/official_assets/Isaac/Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd
+</code></pre>
+<p>下列命令中的 <code>python</code> 指 Isaac Sim 5.1 的 Python 环境，需提供 NumPy、SciPy、Pillow 和 OpenCV。运行器复用归档语言决策，在当前场景内重新执行物理仿真。每次指定一个新的输出目录。</p>
+<pre><code class="language-sh">python scripts/run_episode.py --scene L02 --task T3 --output runs/plate
+python scripts/run_episode.py --scene L03 --task T5 --output runs/board
+</code></pre>
+<p>运行结束后，查看 <code>result.json</code> 中的完成状态及 <code>navigation.json</code> 中的规划记录。将 <code>state_every_tick.json</code> 与 <code>physics_samples.json</code> 对照，可分别检查逐步运动和放置采样。</p>
+<p>若要使用新指令，按<a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/configs/README.md">模型接入示例</a>实现 <code>complete_json</code>，通过 <code>Dialogue.turn</code> 传入文本与两幅当前图像。语音输入另需安装 <code>faster-whisper</code> 并指定本地模型目录。</p>
+<h3>底盘速度与加速度扫描</h3>
+<p>在 PowerShell 中将 <code>src</code> 加入搜索路径。以下命令组合两档速度（m/s）和两档加速度（m/s²），以杯身倾角评估溢出风险。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = "$((Resolve-Path src).Path);$env:PYTHONPATH"
+python -m workstation_assistant.speed_sweep --mode cup --layout L02 --speed 0.5 0.8 --acceleration 1.0 2.0 --out runs/sweep
+</code></pre>
+<h3>代码与数据目录</h3>
+<pre><code class="language-text">Isaac-Workstation-Assistant/
+├── src/workstation_assistant/
+│   ├── __init__.py                 软件包入口
+│   ├── asr.py                      本地语音转写
+│   ├── banana_plate_geometry.py    香蕉轮廓与盘内支撑几何
+│   ├── bridge.py                   相机观测与机械臂控制
+│   ├── contact_diagnostics.py      碰撞体接触与冲量记录
+│   ├── dialogue.py                 对话记忆与订单锁
+│   ├── dynamic_obstacles.py        白板移动与通行复检
+│   ├── episode_runner.py           任务调度与物理执行
+│   ├── evaluation.py               抓取、装盘与放置判定
+│   ├── grid.py                     八邻域栅格搜索
+│   ├── manipulation_contacts.py    安装面过滤与抓取接触分析
+│   ├── metrics.py                  倾角与终态稳定性计算
+│   ├── navigation.py               构型空间与底盘控制
+│   ├── planner.py                  视觉语言模型决策接口
+│   ├── scene_runtime.py            场景加载、物理步进与相机
+│   ├── skills.py                   抓放与移动动作序列
+│   ├── speed_sweep.py              带载速度与加速度扫描
+│   ├── timestamped_camera.py       相机曝光时刻记录
+│   ├── types.py                    观测与动作数据类型
+│   └── validation.py               决策字段校验
+├── scenes/
+│   ├── *.usda
+│   └── README.md
+├── configs/
+│   ├── decision.schema.json
+│   └── README.md
+├── scripts/
+│   ├── run_episode.py
+│   ├── verify_repo.py
+│   ├── verify_hri_trials.py
+│   ├── build_publication_figures.py
+│   ├── build_scenario_matrix.py
+│   └── build_animations.py
+├── benchmarks/
+│   ├── README.md
+│   ├── trials.csv
+│   ├── trials.json
+│   ├── motion.csv
+│   ├── kinematics.csv
+│   └── maps.json
+├── tests/
+├── media/
+├── viewer/
+└── docs/
+</code></pre>
+<p><a href="benchmarks/trials.csv">试验汇总</a>按试验编号对应<a href="benchmarks/trials.json">对话和放置观测</a>。<a href="benchmarks/motion.csv">物体轨迹</a>中的四元数采用 WXYZ 顺序。<a href="benchmarks/kinematics.csv">底盘和荧光笔轨迹</a>按试验编号和物理步与物体轨迹关联。<a href="benchmarks/maps.json">地图</a>保存障碍物边界和路径点。</p>
+<h3>重建图件与动画</h3>
+<p>构建脚本读取仓库中的视频、回放图像与轨迹。字体使用微软雅黑、Arial 和 DejaVu Sans。动画脚本可通过 <code>FONT_DIR</code> 指定字体目录。</p>
+<pre><code class="language-sh">python -m pip install matplotlib numpy "Pillow&gt;=9.1" opencv-python
+python scripts/build_publication_figures.py
+python scripts/build_scenario_matrix.py
+python scripts/build_animations.py
+</code></pre>
+<h2>许可与来源</h2>
+<p>本项目由 zzy2670 维护。原创代码采用 <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/LICENSE">MIT 许可证</a>。早期基线采用 <a href="https://github.com/showlab/Show-Harness">Show-Harness</a>，演示录制于 <a href="https://developer.nvidia.com/isaac/sim">NVIDIA Isaac Sim</a>。上游软件、场景资产与录制素材适用各自的许可条款。</p>
+
+</main>
+<dialog aria-labelledby="caption">
+    <div class="controls">
+      <strong id="caption"></strong>
+      <button id="zoom" aria-pressed="false">放大</button>
+      <button id="close" autofocus>关闭 ×</button>
+    </div>
+    <div class="viewport" tabindex="0"><img alt=""></div>
+  </dialog>
+</body>
+</html>

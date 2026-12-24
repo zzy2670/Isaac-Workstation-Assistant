@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isaac Workstation Assistant · zzy2670</title>
+  <meta name="description" content="Follow dialogue, mobile manipulation and delivery in Isaac Sim 5.1 with synchronized room, overhead and wrist views and 60 Hz physics traces.">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="zh-CN" href="index.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong><span aria-hidden="true">◩</span> Workstation Assistant</strong>
+    <nav>
+      <a lang="zh-CN" href="index.html">简体中文</a>
+      <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+      <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+<h1>Language-guided mobile manipulation</h1>
+<p>Isaac-Workstation-Assistant is a language-guided mobile manipulation system for NVIDIA Isaac Sim 5.1. A Clearpath Ridgeback omnidirectional base carries a 7-DoF Franka Emika Panda arm between two workstations to fetch and deliver objects on spoken or written instructions.</p><p>The simulation advances at 60 Hz. All six recorded trials passed the placement and gripper withdrawal checks. Peak tilt ranged from 0.360° to 0.373° across the four mug deliveries.</p>
+<div class="showcase">
+<figure><video autoplay muted loop playsinline preload="auto" controls src="media/demo_en.mp4" width="1280" height="720"></video>
+<figcaption><a href="media/demo_en.mp4">Full-room simulation · 60 s</a></figcaption></figure>
+<figure><a class="expand motion" href="media/hero_isaac_hri_en.gif"><img alt="Room views and close-ups of pickup, detours and clearance" height="520" src="media/hero_isaac_hri_en.gif" width="960"/></a><figcaption><a href="viewer/index.html?lang=en">Three-camera replay · 153 frames</a></figcaption></figure>
+</div>
+
+
+
+<h2>System architecture and room layouts</h2>
+<p>A vision-language model (VLM) identifies the object, container and destination from the instruction and camera images. The dialogue module holds the pending order. Before dispatch, the controller checks its revision and selects a calibrated grasp pose.</p>
+<p>The base planner builds its map from scene collision geometry. The arm controller solves inverse kinematics at the current base pose. A separate evaluator reads rigid-body poses, gripper width and contacts to determine whether delivery succeeded.</p>
+<figure><a class="expand" href="media/fig1_embodied_workstation_architecture_en.png"><img alt="Figure 1 Workstation and control flow in T4 L02, with a whiteboard inset from T5" height="2670" src="media/fig1_embodied_workstation_architecture_en.png" width="3000"/></a><figcaption>Figure 1 Workstation and control flow in T4 L02, with a whiteboard inset from T5<a href="media/fig1_embodied_workstation_architecture_en.svg">SVG</a></figcaption></figure>
+<h3>Scene files and cameras</h3>
+<p>The <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/scenes/README.md">scene guide</a> lists the USDA layers, camera parameters and robot asset mount. The camera scenes retain the filenames used for recording.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Base layer</th>
+<th>Camera entry point</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L01</td>
+<td><code>L01_cart.usda</code></td>
+<td><code>L01_with_cameras.usda</code></td>
+<td>T4 cart detour</td>
+</tr>
+<tr>
+<td>L02</td>
+<td><code>L02_chair.usda</code></td>
+<td><code>scene_with_cameras.usda</code></td>
+<td>Cart and chair, used to run T1, T2, T3 and T4</td>
+</tr>
+<tr>
+<td>L03</td>
+<td><code>L03_blocked.usda</code></td>
+<td><code>L03_with_cameras.usda</code></td>
+<td>T5 whiteboard blockage and clearance</td>
+</tr>
+<tr>
+<td>L04</td>
+<td><code>L04_plated.usda</code></td>
+<td><code>L04_with_cameras.usda</code></td>
+<td>Preloaded plate for isolated transport checks</td>
+</tr>
+</tbody>
+</table></div>
+<p>The archive indexes T3 by task name alone. The full sequence starts with the banana beside the plate and verifies placement before the robot lifts the loaded plate.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Camera</th>
+<th>View</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>overview</code></td>
+<td>Room panorama</td>
+<td>Compare the route with obstacle positions and docking points</td>
+</tr>
+<tr>
+<td><code>front</code></td>
+<td>Oblique view of the tabletop</td>
+<td>Distinguish colors and inspect placement</td>
+</tr>
+<tr>
+<td><code>wrist</code></td>
+<td>Orthographic view that follows the hand</td>
+<td>Inspect finger alignment with the handle or plate rim</td>
+</tr>
+</tbody>
+</table></div>
+<p>The virtual wrist camera sits 0.50 m above the tool center point (TCP) and covers 0.45 m × 0.3375 m. All three views share a simulation tick. The VLM receives the tabletop and wrist RGB images.</p>
+<h3>Room views and manipulation keyframes for all five tasks</h3>
+<figure><a class="expand" href="media/fig6_five_scenarios_panoramic_matrix_en.png"><img alt="Figure 6 T1 mug selection, T2 revised highlighter order, T3 loading and delivering the plate, T4 detours in two layouts and T5 whiteboard clearance" height="3600" src="media/fig6_five_scenarios_panoramic_matrix_en.png" width="2680"/></a><figcaption>Figure 6 T1 mug selection, T2 revised highlighter order, T3 loading and delivering the plate, T4 detours in two layouts and T5 whiteboard clearance<a href="media/fig6_five_scenarios_panoramic_matrix_en.svg">SVG</a></figcaption></figure>
+<h2>Clarification and order revisions before dispatch</h2>
+<p>Typed instructions go directly to the dialogue module. The local <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/asr.py">faster-whisper adapter</a> transcribes recordings in Mandarin (<code>zh</code>) or English (<code>en</code>). The benchmark used prerecorded Mandarin speech.</p>
+<p>Each request contains the latest instruction, dialogue history, previous pending order and two current images. The <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/configs/decision.schema.json">decision schema</a> requires nine fields. Unresolved string slots remain empty.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>JSON field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>string</td>
+<td><code>needs_clarification</code>, <code>ready</code>, <code>not_found</code>, <code>wait</code> or <code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>intent</code></td>
+<td>string</td>
+<td>Deliver directly or assemble before delivery</td>
+</tr>
+<tr>
+<td><code>target_kind</code></td>
+<td>string</td>
+<td>Object class, such as a mug, highlighter or banana</td>
+</tr>
+<tr>
+<td><code>target_color</code></td>
+<td>string</td>
+<td>Color of the requested object</td>
+</tr>
+<tr>
+<td><code>container_color</code></td>
+<td>string</td>
+<td>Plate color in T3</td>
+</tr>
+<tr>
+<td><code>destination</code></td>
+<td>string</td>
+<td>Marked desk delivery zone <code>D</code></td>
+</tr>
+<tr>
+<td><code>revision</code></td>
+<td>integer</td>
+<td>Nonnegative order revision</td>
+</tr>
+<tr>
+<td><code>assistant_message</code></td>
+<td>string</td>
+<td>Clarification or confirmation message</td>
+</tr>
+<tr>
+<td><code>should_execute</code></td>
+<td>boolean</td>
+<td>Permission to dispatch this decision</td>
+</tr>
+</tbody>
+</table></div>
+<h3>T1 color clarification and recall</h3>
+<p>Both a blue and a white mug are visible. The first decision retains destination <code>D</code> and asks which color to fetch. The answer fills <code>target_color</code> at revision 0.</p>
+<p>A later question about the mug color retrieves <code>blue</code> from dialogue memory. The recall response sets <code>should_execute</code> to <code>false</code>.</p>
+<h3>T2 replacing a pending order</h3>
+<p>The yellow highlighter is ready for dispatch when the user switches to pink. The order advances from revision 0 to 1. Under a single lock, <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/dialogue.py">dispatch</a> checks the revision, <code>ready</code> status, execution permission and required slots before locking the order. A request carrying revision 0 now fails.</p>
+<figure><a class="expand motion" href="media/revision_guard_pickup_en.gif"><img alt="T2 pickup of the pink highlighter after the revision" height="540" src="media/revision_guard_pickup_en.gif" width="960"/></a><figcaption>T2 pickup of the pink highlighter after the revision</figcaption></figure>
+<p>The 60 Hz trace shows a peak lift of <strong>176.17 mm</strong> for the pink highlighter. Relative to its starting position, the yellow highlighter had a maximum and final displacement of <strong>0.0003424 mm</strong>, below 0.001 mm.</p>
+<figure><a class="expand" href="media/fig2_dialogue_revision_and_zero_disturbance_en.png"><img alt="Figure 2 Decision transitions, pink highlighter trajectory and yellow highlighter displacement" height="2370" src="media/fig2_dialogue_revision_and_zero_disturbance_en.png" width="3000"/></a><figcaption>Figure 2 Decision transitions, pink highlighter trajectory and yellow highlighter displacement<a href="media/fig2_dialogue_revision_and_zero_disturbance_en.svg">SVG</a></figcaption></figure>
+<h2>Configuration-space planning and recovery from blockage</h2>
+<p>For each obstacle, the <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/navigation.py">navigator</a> selects robot link bounding boxes that overlap its height range. It inflates the obstacle by their horizontal extents and a 25 mm clearance margin.</p>
+<p><a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/grid.py">A*</a> searches an eight-connected occupancy grid with 5 cm cells. The planner tests entire line segments between waypoints for intersection with the inflated rectangles.</p>
+<h3>T4 outbound and loaded return routes</h3>
+<p>In L01 the base passes a cart on its way to the pickup table. An office chair narrows the passage in L02. Each layout has separate plans for the empty outbound leg and the loaded return. The return dock places the delivery zone within reach of the arm.</p>
+<figure><a class="expand motion" href="media/panorama_navigation_recovery_en.gif"><img alt="Detours around a cart and chair and online replanning as the whiteboard moves" height="520" src="media/panorama_navigation_recovery_en.gif" width="960"/></a><figcaption>Detours around a cart and chair and online replanning as the whiteboard moves</figcaption></figure>
+<h3>T5 whiteboard clearance</h3>
+<p>A script simulates a person moving the whiteboard along the X axis. While the base waits, the controller updates the board’s collision bounds and repeats the path search.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Physics tick</th>
+<th>Observation and response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">12</td>
+<td>The board blocks the passage and the initial search fails.</td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td>The assistant asks for help and the base remains stationary.</td>
+</tr>
+<tr>
+<td style="text-align:right">219</td>
+<td>The grid search finds a path after about 3.117 m of board travel.</td>
+</tr>
+<tr>
+<td style="text-align:right">223</td>
+<td>The base starts along the new route.</td>
+</tr>
+<tr>
+<td style="text-align:right">236</td>
+<td>The whiteboard comes to rest.</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="expand" href="media/fig3_grid_astar_navigation_and_recovery_en.png"><img alt="Figure 3 Round trips in both T4 layouts and the recovery sequence in T5" height="2400" src="media/fig3_grid_astar_navigation_and_recovery_en.png" width="3000"/></a><figcaption>Figure 3 Round trips in both T4 layouts and the recovery sequence in T5<a href="media/fig3_grid_astar_navigation_and_recovery_en.svg">SVG</a></figcaption></figure>
+<h2>Contact sequences and synchronized camera views</h2>
+<h3>Handle grasp and loaded motion</h3>
+<p>The <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/manipulation_contacts.py">contact recorder</a> separates handle and cup body contacts by collider name and discards points with negligible impulse. The handle check requires simultaneous contact by both fingers for 18 consecutive ticks, at least 95% coverage during loaded travel and no contact with the mug body while held.</p>
+<p>A separate mount check verifies the fixed joints between the chassis and arm base before filtering that rigid-body pair. The fingers and objects retain their collision shapes.</p>
+<p>The arm solves for joint angles at the requested pose. Quintic interpolation gives zero velocity and acceleration at both endpoints. For segmented base motion, speed and acceleration limits set the duration of each leg to control tilt at starts and stops.</p>
+<h3>T3 loading and delivering the plate</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th style="text-align:right">Tick</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initial_separated</code></td>
+<td style="text-align:right">6</td>
+<td>The banana and blue plate start apart.</td>
+</tr>
+<tr>
+<td><code>banana_place</code></td>
+<td style="text-align:right">1275</td>
+<td>The gripper holds the banana and begins placement.</td>
+</tr>
+<tr>
+<td><code>assembly_verified</code></td>
+<td style="text-align:right">3313</td>
+<td>The gripper has withdrawn and the plate supports the banana.</td>
+</tr>
+<tr>
+<td><code>plate_grasp</code></td>
+<td style="text-align:right">3319</td>
+<td>The arm approaches the rim.</td>
+</tr>
+<tr>
+<td><code>loaded_room_transport</code></td>
+<td style="text-align:right">5249</td>
+<td>The base is ready to return with the loaded plate.</td>
+</tr>
+<tr>
+<td><code>workstation_docked</code></td>
+<td style="text-align:right">6531</td>
+<td>The robot docks at the delivery desk.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The controller corrects the placement target using the measured offset between the banana and the TCP. The evaluator checks the banana’s outline in the plate frame, clearance above the plate floor and physical contact with the floor.</p>
+<p>The banana rose <strong>160.17 mm</strong> before placement. The loaded plate rose <strong>201.54 mm</strong>. The first value uses the banana’s peak height before assembly. The second measures the change in height of the plate origin from its initial position.</p>
+<h3>Image capture and physics ticks</h3>
+<figure><a class="expand motion" href="media/tricamera_navigation_delivery_en.gif"><img alt="Three views, base path and mug tilt in T4 L02" height="620" src="media/tricamera_navigation_delivery_en.gif" width="960"/></a><figcaption>Three views, base path and mug tilt in T4 L02</figcaption></figure>
+<p>In the T4 L02 animation, the base trajectory and mug tilt advance at physics ticks. The three views hold their last images between exposures. Separate tick labels identify the camera and telemetry samples.</p>
+<p>Figure 4 follows T1 L02. The wrist view is occluded at tick 429 and shows the handle between the fingers at tick 1916. The base is still beside the pickup table at tick 2813. By tick 6296 the mug rests in the delivery zone.</p>
+<figure><a class="expand" href="media/fig4_tricamera_kinematics_alignment_en.png"><img alt="Figure 4 Three camera views aligned with 60 Hz mug height and base speed" height="3030" src="media/fig4_tricamera_kinematics_alignment_en.png" width="3000"/></a><figcaption>Figure 4 Three camera views aligned with 60 Hz mug height and base speed<a href="media/fig4_tricamera_kinematics_alignment_en.svg">SVG</a></figcaption></figure>
+<h2>60 Hz benchmarks and placement checks</h2>
+<h3>Elapsed time by phase for six closed-loop trials</h3>
+<p>Times are in seconds. The phase boundaries are the first scene observation, start of loaded travel and docking. Acquisition includes outbound travel, any wait for clearance and pickup. The last interval includes placement, withdrawal and final checks.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Trial</th>
+<th style="text-align:right">Startup</th>
+<th style="text-align:right">Acquisition</th>
+<th style="text-align:right">Transit</th>
+<th style="text-align:right">After docking</th>
+<th style="text-align:right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 L02</td>
+<td style="text-align:right">17.766</td>
+<td style="text-align:right">46.375</td>
+<td style="text-align:right">24.562</td>
+<td style="text-align:right">43.032</td>
+<td style="text-align:right">131.735</td>
+</tr>
+<tr>
+<td>T2 L02</td>
+<td style="text-align:right">19.094</td>
+<td style="text-align:right">26.562</td>
+<td style="text-align:right">16.594</td>
+<td style="text-align:right">37.109</td>
+<td style="text-align:right">99.359</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">19.688</td>
+<td style="text-align:right">110.391</td>
+<td style="text-align:right">23.250</td>
+<td style="text-align:right">44.828</td>
+<td style="text-align:right">198.157</td>
+</tr>
+<tr>
+<td>T4 L01</td>
+<td style="text-align:right">23.563</td>
+<td style="text-align:right">58.406</td>
+<td style="text-align:right">19.985</td>
+<td style="text-align:right">42.781</td>
+<td style="text-align:right">144.735</td>
+</tr>
+<tr>
+<td>T4 L02</td>
+<td style="text-align:right">24.719</td>
+<td style="text-align:right">49.390</td>
+<td style="text-align:right">27.781</td>
+<td style="text-align:right">45.672</td>
+<td style="text-align:right">147.562</td>
+</tr>
+<tr>
+<td>T5 L03</td>
+<td style="text-align:right">25.969</td>
+<td style="text-align:right">68.000</td>
+<td style="text-align:right">21.406</td>
+<td style="text-align:right">42.781</td>
+<td style="text-align:right">158.156</td>
+</tr>
+</tbody>
+</table></div>
+<p>Median elapsed wall time was <strong>146.1485 s</strong>, including initialization and model waits incurred during each run. Dividing the physics tick count by 60 gives simulated time.</p>
+<h3>Model calls and physical measurements</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Trial</th>
+<th style="text-align:right">New VLM calls</th>
+<th style="text-align:right">Wait (s)</th>
+<th style="text-align:right">Peak lift (mm)</th>
+<th style="text-align:right">Peak loaded mug tilt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 L02</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5.625</td>
+<td style="text-align:right">157.76</td>
+<td style="text-align:right">0.363°</td>
+</tr>
+<tr>
+<td>T2 L02</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">19.359</td>
+<td style="text-align:right">176.17</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">24.125</td>
+<td style="text-align:right">201.54</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>T4 L01</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5.218</td>
+<td style="text-align:right">144.23</td>
+<td style="text-align:right">0.360°</td>
+</tr>
+<tr>
+<td>T4 L02</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5.640</td>
+<td style="text-align:right">157.76</td>
+<td style="text-align:right">0.363°</td>
+</tr>
+<tr>
+<td>T5 L03</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">15.813</td>
+<td style="text-align:right">143.88</td>
+<td style="text-align:right">0.373°</td>
+</tr>
+</tbody>
+</table></div>
+<p>The nine new calls took <strong>75.780 s</strong> in total. Reused dialogue turns are excluded from these counts. The T3 row gives plate lift. The tilt column uses every 60 Hz sample during loaded mug transport.</p>
+<figure><a class="expand" href="media/fig5_benchmark_timing_and_cup_stability_en.png"><img alt="Figure 5 Elapsed time by phase, loaded mug tilt and post-placement samples" height="2595" src="media/fig5_benchmark_timing_and_cup_stability_en.png" width="3000"/></a><figcaption>Figure 5 Elapsed time by phase, loaded mug tilt and post-placement samples<a href="media/fig5_benchmark_timing_and_cup_stability_en.svg">SVG</a></figcaption></figure>
+<h3>Delivery zone and stability criteria</h3>
+<p>The <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/src/workstation_assistant/evaluation.py">evaluator</a> samples every six physics ticks. The last 120 ticks span two seconds, giving 21 observations at 10 Hz including both endpoints. Each observation must satisfy the applicable criteria.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery</td>
+<td>The full horizontal bounding box lies within world X ∈ [−1.51, −1.19] m and Y ∈ [1.20, 1.52] m.</td>
+</tr>
+<tr>
+<td>Table support</td>
+<td>The bottom of the bounding box is at 0.744–0.775 m.</td>
+</tr>
+<tr>
+<td>Withdrawal</td>
+<td>Gripper width is at least 75 mm and the TCP clears the object top by at least 60 mm.</td>
+</tr>
+<tr>
+<td>Pose</td>
+<td>Each pose is within 5 mm and 0.05 rad of the final pose.</td>
+</tr>
+<tr>
+<td>Mug</td>
+<td>The mug axis remains within 10° of vertical.</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>The plate supports the banana inside its rim. Both bodies pass the pose check.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Repository layout and usage</h2>
+<h3>Offline three-camera replay</h3>
+<p>Open the <a href="viewer/index.html?lang=en">local viewer</a>. Its 51 synchronized sets contain 153 images across six trials. Playback shows five sets per second. The original tick spacing varies between phases.</p>
+<ul>
+<li>In T2, compare <code>revision</code> and <code>target_color</code> for the two color choices.</li>
+<li>Select <code>assembly_verified</code> in T3 to inspect the banana and fingers before the plate grasp.</li>
+<li>In T5, compare the board’s position relative to the pickup table before and after the path opens.</li>
+</ul>
+<h3>Offline verification and route checks</h3>
+<p>Run these commands from the repository root with Git and Python 3.11 or 3.12. The verifier runs unit tests, recomputes archived measurements and checks the site and media files.</p>
+<pre><code class="language-sh">python -m pip install numpy scipy Pillow
+python scripts/verify_repo.py
+python scripts/run_episode.py --scene L02 --task T1 --dry-run
+python scripts/run_episode.py --scene L02 --task T2 --dry-run
+python scripts/run_episode.py --scene L02 --task T3 --dry-run
+python scripts/run_episode.py --scene L01 --task T4 --dry-run
+python scripts/run_episode.py --scene L02 --task T4 --dry-run
+python scripts/run_episode.py --scene L03 --task T5 --dry-run
+</code></pre>
+<p><code>--dry-run</code> reads archived decisions and maps, checks the task and scene pairing and prints the target and planned routes. T3 starts at the pickup table. T5 also checks that the initial whiteboard position blocks the route.</p>
+<p>Start the local site and open <a href="http://localhost:8000/en.html">localhost:8000</a>.</p>
+<pre><code class="language-sh">python -m http.server 8000 --directory docs
+</code></pre>
+<h3>Running with Isaac Sim 5.1</h3>
+<p>Mount the NVIDIA assets as described in the <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/scenes/README.md">scene guide</a>, preserving the robot USD dependencies. The stage expects this path.</p>
+<pre><code class="language-text">scenes/official_assets/Isaac/Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd
+</code></pre>
+<p>Use the Isaac Sim 5.1 Python environment with NumPy, SciPy, Pillow and OpenCV. The runner reuses recorded language decisions and executes the physical actions in the current simulation. Choose a fresh output directory for each run.</p>
+<pre><code class="language-sh">python scripts/run_episode.py --scene L02 --task T3 --output runs/plate
+python scripts/run_episode.py --scene L03 --task T5 --output runs/board
+</code></pre>
+<p>Inspect <code>result.json</code> for completion status and <code>navigation.json</code> for the route history. Compare <code>state_every_tick.json</code> with <code>physics_samples.json</code> to relate per-tick motion to placement observations.</p>
+<p>For new instructions, implement <code>complete_json</code> as shown in the <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/configs/README.md">model integration example</a>. Pass the text and two current images to <code>Dialogue.turn</code>. Speech input also requires <code>faster-whisper</code> and a local model directory.</p>
+<h3>Base speed and acceleration sweep</h3>
+<p>In PowerShell, add <code>src</code> to the module search path. This sweep pairs two speeds (m/s) with two accelerations (m/s²) and uses mug tilt as a proxy for spill risk.</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = "$((Resolve-Path src).Path);$env:PYTHONPATH"
+python -m workstation_assistant.speed_sweep --mode cup --layout L02 --speed 0.5 0.8 --acceleration 1.0 2.0 --out runs/sweep
+</code></pre>
+<h3>Code and data</h3>
+<pre><code class="language-text">Isaac-Workstation-Assistant/
+├── src/workstation_assistant/
+│   ├── __init__.py                 Package entry point
+│   ├── asr.py                      Local speech recognition
+│   ├── banana_plate_geometry.py    Banana outline and plate support geometry
+│   ├── bridge.py                   Camera observations and arm control
+│   ├── contact_diagnostics.py      Contact and impulse logging
+│   ├── dialogue.py                 Dialogue memory and order locking
+│   ├── dynamic_obstacles.py        Whiteboard motion and clearance checks
+│   ├── episode_runner.py           Task dispatch and simulation
+│   ├── evaluation.py               Grasp, assembly and placement checks
+│   ├── grid.py                     Eight-connected grid search
+│   ├── manipulation_contacts.py    Mount filtering and grasp contacts
+│   ├── metrics.py                  Tilt and final stability
+│   ├── navigation.py               Configuration space and base control
+│   ├── planner.py                  VLM decision interface
+│   ├── scene_runtime.py            Stage loading, stepping and cameras
+│   ├── skills.py                   Pick, place and drive sequences
+│   ├── speed_sweep.py              Loaded motion parameter sweep
+│   ├── timestamped_camera.py       Camera exposure timestamps
+│   ├── types.py                    Observation and action types
+│   └── validation.py               Decision validation
+├── scenes/
+│   ├── *.usda
+│   └── README.md
+├── configs/
+│   ├── decision.schema.json
+│   └── README.md
+├── scripts/
+│   ├── run_episode.py
+│   ├── verify_repo.py
+│   ├── verify_hri_trials.py
+│   ├── build_publication_figures.py
+│   ├── build_scenario_matrix.py
+│   └── build_animations.py
+├── benchmarks/
+│   ├── README.md
+│   ├── trials.csv
+│   ├── trials.json
+│   ├── motion.csv
+│   ├── kinematics.csv
+│   └── maps.json
+├── tests/
+├── media/
+├── viewer/
+└── docs/
+</code></pre>
+<p>Join the <a href="benchmarks/trials.csv">trial table</a> to <a href="benchmarks/trials.json">dialogue and release observations</a> by trial ID. The <a href="benchmarks/motion.csv">motion trace</a> uses WXYZ quaternions. Match <a href="benchmarks/kinematics.csv">base and highlighter positions</a> by trial ID and tick. The <a href="benchmarks/maps.json">maps</a> contain obstacle bounds and route waypoints.</p>
+<h3>Rebuilding figures and animations</h3>
+<p>The builders read the included videos, replay frames and traces. They use Microsoft YaHei, Arial and DejaVu Sans. Set <code>FONT_DIR</code> to select a font directory for the animation builder.</p>
+<pre><code class="language-sh">python -m pip install matplotlib numpy "Pillow&gt;=9.1" opencv-python
+python scripts/build_publication_figures.py
+python scripts/build_scenario_matrix.py
+python scripts/build_animations.py
+</code></pre>
+<h2>License and credits</h2>
+<p>Maintained by zzy2670. Original code is available under the <a href="https://github.com/zzy2670/Isaac-Workstation-Assistant/blob/main/LICENSE">MIT license</a>. The early baseline used <a href="https://github.com/showlab/Show-Harness">Show-Harness</a>. Recordings were made in <a href="https://developer.nvidia.com/isaac/sim">NVIDIA Isaac Sim</a>. Upstream software, scene assets and recordings retain their respective licenses.</p>
+
+</main>
+<dialog aria-labelledby="caption">
+    <div class="controls">
+      <strong id="caption"></strong>
+      <button id="zoom" aria-pressed="false">Zoom</button>
+      <button id="close" autofocus>Close ×</button>
+    </div>
+    <div class="viewport" tabindex="0"><img alt=""></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "needs_clarification",
+        "ready",
+        "not_found",
+        "wait",
+        "cancelled"
+      ]
+    },
+    "intent": {
+      "type": "string"
+    },
+    "target_kind": {
+      "type": "string"
+    },
+    "target_color": {
+      "type": "string"
+    },
+    "container_color": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer"
+    },
+    "assistant_message": {
+      "type": "string"
+    },
+    "should_execute": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "intent",
+    "target_kind",
+    "target_color",
+    "container_color",
+    "destination",
+    "revision",
+    "assistant_message",
+    "should_execute"
+  ],
+  "additionalProperties": false
+}

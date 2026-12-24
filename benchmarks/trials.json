@@ -1,0 +1,3720 @@
+[
+  {
+    "id": "T1 L02",
+    "wall_s": 131.735,
+    "lift_mm": 157.76,
+    "calls": 1,
+    "cup_tilt_deg": 0.363,
+    "response_s": [
+      5.625
+    ],
+    "turns": [
+      {
+        "input": "把我的杯子拿过来,放到我桌边。",
+        "decision": {
+          "status": "needs_clarification",
+          "intent": "deliver",
+          "target_kind": "cup",
+          "target_color": "",
+          "container_color": "",
+          "destination": "D",
+          "revision": 0,
+          "assistant_message": "您要白色杯子还是蓝色杯子？",
+          "should_execute": false
+        }
+      },
+      {
+        "input": "蓝色等是我的。",
+        "decision": {
+          "status": "ready",
+          "intent": "deliver",
+          "target_kind": "cup",
+          "target_color": "blue",
+          "container_color": "",
+          "destination": "D",
+          "revision": 0,
+          "assistant_message": "已确认蓝色杯子，准备送到您桌边的标记交付区。",
+          "should_execute": true
+        }
+      },
+      {
+        "input": "我的杯子是什么颜色的?",
+        "decision": {
+          "remembered_color": "blue",
+          "answer": "您的杯子是蓝色的。",
+          "should_execute": false
+        }
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial_source_objects",
+        "tick": 6,
+        "wall_s": 17.766
+      },
+      {
+        "phase": "outbound_empty",
+        "tick": 12,
+        "wall_s": 20.391
+      },
+      {
+        "phase": "object_grasp",
+        "tick": 429,
+        "wall_s": 27.563
+      },
+      {
+        "phase": "object_held",
+        "tick": 1916,
+        "wall_s": 49.125
+      },
+      {
+        "phase": "loaded_room_transport",
+        "tick": 2813,
+        "wall_s": 64.141
+      },
+      {
+        "phase": "workstation_docked",
+        "tick": 4022,
+        "wall_s": 88.703
+      },
+      {
+        "phase": "object_release",
+        "tick": 4028,
+        "wall_s": 88.985
+      },
+      {
+        "phase": "final_delivery",
+        "tick": 6296,
+        "wall_s": 125.125
+      }
+    ],
+    "stability": [
+      {
+        "tick": 6186,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.382239580154419,
+            1.2669352293014526,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.13247892260551453,
+            -2.8312206268310547e-07,
+            -1.0244548320770264e-07,
+            0.9911858439445496
+          ]
+        }
+      },
+      {
+        "tick": 6192,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.382239580154419,
+            1.2669354677200317,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.13248084485530853,
+            -7.227063179016113e-07,
+            9.12696123123169e-08,
+            0.99118572473526
+          ]
+        }
+      },
+      {
+        "tick": 6198,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822394609451294,
+            1.2669349908828735,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.13247835636138916,
+            -1.4901161193847656e-08,
+            -1.5087425708770752e-07,
+            0.9911859631538391
+          ]
+        }
+      },
+      {
+        "tick": 6204,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.3822393417358398,
+            1.2669354677200317,
+            0.754000186920166
+          ],
+          "quaternion_wxyz": [
+            -0.13247810304164886,
+            -7.972121238708496e-07,
+            -1.041218638420105e-06,
+            0.9911860227584839
+          ]
+        }
+      },
+      {
+        "tick": 6210,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822392225265503,
+            1.2669357061386108,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.13248084485530853,
+            -1.862645149230957e-07,
+            -2.7939677238464355e-07,
+            0.99118572473526
+          ]
+        }
+      },
+      {
+        "tick": 6216,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822392225265503,
+            1.2669355869293213,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.13248005509376526,
+            -8.121132850646973e-07,
+            -1.955777406692505e-07,
+            0.99118572473526
+          ]
+        }
+      },
+      {
+        "tick": 6222,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822393417358398,
+            1.2669355869293213,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.1324787735939026,
+            -3.948807716369629e-07,
+            -9.685754776000977e-08,
+            0.9911859035491943
+          ]
+        }
+      },
+      {
+        "tick": 6228,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822394609451294,
+            1.2669353485107422,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.13247977197170258,
+            -1.3783574104309082e-06,
+            -7.450580596923828e-08,
+            0.9911858439445496
+          ]
+        }
+      },
+      {
+        "tick": 6234,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822394609451294,
+            1.2669354677200317,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.13248074054718018,
+            -8.195638656616211e-07,
+            -5.140900611877441e-07,
+            0.9911856651306152
+          ]
+        }
+      },
+      {
+        "tick": 6240,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822396993637085,
+            1.2669353485107422,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.13247856497764587,
+            2.086162567138672e-07,
+            -5.327165126800537e-07,
+            0.9911859035491943
+          ]
+        }
+      },
+      {
+        "tick": 6246,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.3822394609451294,
+            1.2669352293014526,
+            0.754000186920166
+          ],
+          "quaternion_wxyz": [
+            -0.13248468935489655,
+            -7.972121238708496e-07,
+            -1.5459954738616943e-07,
+            0.991185188293457
+          ]
+        }
+      },
+      {
+        "tick": 6252,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822394609451294,
+            1.2669349908828735,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.13248102366924286,
+            -1.341104507446289e-07,
+            1.695007085800171e-07,
+            0.9911856055259705
+          ]
+        }
+      },
+      {
+        "tick": 6258,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822389841079712,
+            1.2669349908828735,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.13247917592525482,
+            -2.086162567138672e-07,
+            -1.3969838619232178e-07,
+            0.9911858439445496
+          ]
+        }
+      },
+      {
+        "tick": 6264,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.3822389841079712,
+            1.266934871673584,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.1324785053730011,
+            -1.7881393432617188e-07,
+            -3.557652235031128e-07,
+            0.9911860227584839
+          ]
+        }
+      },
+      {
+        "tick": 6270,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822391033172607,
+            1.2669347524642944,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.1324763298034668,
+            5.811452865600586e-07,
+            -6.463378667831421e-07,
+            0.991186261177063
+          ]
+        }
+      },
+      {
+        "tick": 6276,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.3822392225265503,
+            1.2669349908828735,
+            0.754000186920166
+          ],
+          "quaternion_wxyz": [
+            -0.13247592747211456,
+            -2.384185791015625e-07,
+            1.8812716007232666e-07,
+            0.991186261177063
+          ]
+        }
+      },
+      {
+        "tick": 6282,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822392225265503,
+            1.266935110092163,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.13247714936733246,
+            1.862645149230957e-07,
+            -7.953494787216187e-07,
+            0.9911861419677734
+          ]
+        }
+      },
+      {
+        "tick": 6288,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3822394609451294,
+            1.2669349908828735,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.13247790932655334,
+            1.862645149230957e-07,
+            5.960464477539063e-08,
+            0.9911860823631287
+          ]
+        }
+      },
+      {
+        "tick": 6294,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 753.9999,
+        "object": {
+          "origin": [
+            -1.3822392225265503,
+            1.2669347524642944,
+            0.7539999485015869
+          ],
+          "quaternion_wxyz": [
+            -0.13247695565223694,
+            -6.705522537231445e-08,
+            -2.5890767574310303e-07,
+            0.9911860823631287
+          ]
+        }
+      },
+      {
+        "tick": 6300,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.3822393417358398,
+            1.2669347524642944,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.1324775665998459,
+            -3.725290298461914e-08,
+            2.0489096641540527e-07,
+            0.9911860823631287
+          ]
+        }
+      },
+      {
+        "tick": 6306,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.3822392225265503,
+            1.266935110092163,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.13247595727443695,
+            1.862645149230957e-07,
+            -1.7881393432617188e-07,
+            0.9911863207817078
+          ]
+        }
+      }
+    ],
+    "object": "MugBlue",
+    "status": "passed"
+  },
+  {
+    "id": "T2 L02",
+    "wall_s": 99.359,
+    "lift_mm": 176.17,
+    "calls": 1,
+    "cup_tilt_deg": null,
+    "response_s": [
+      19.359
+    ],
+    "turns": [
+      {
+        "input": "我再看論文,幫我拿支螢光筆。",
+        "decision": {
+          "status": "needs_clarification",
+          "intent": "deliver",
+          "target_kind": "highlighter",
+          "target_color": "",
+          "container_color": "",
+          "destination": "D",
+          "revision": 0,
+          "assistant_message": "你要粉紅色還是黃色的螢光筆？",
+          "should_execute": false
+        }
+      },
+      {
+        "input": "黄色的放我桌边",
+        "decision": {
+          "status": "ready",
+          "intent": "deliver",
+          "target_kind": "highlighter",
+          "target_color": "yellow",
+          "container_color": "",
+          "destination": "D",
+          "revision": 0,
+          "assistant_message": "将把黄色荧光笔送到你桌边的指定交付区。",
+          "should_execute": true
+        }
+      },
+      {
+        "input": "改成粉色",
+        "decision": {
+          "status": "ready",
+          "intent": "deliver",
+          "target_kind": "highlighter",
+          "target_color": "pink",
+          "container_color": "",
+          "destination": "D",
+          "revision": 1,
+          "assistant_message": "已将待执行目标改为粉色荧光笔，将送到你桌边的指定交付区。",
+          "should_execute": true
+        }
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial_source_objects",
+        "tick": 6,
+        "wall_s": 19.094
+      },
+      {
+        "phase": "outbound_empty",
+        "tick": 12,
+        "wall_s": 21.125
+      },
+      {
+        "phase": "object_grasp",
+        "tick": 544,
+        "wall_s": 27.797
+      },
+      {
+        "phase": "object_held",
+        "tick": 1582,
+        "wall_s": 39.609
+      },
+      {
+        "phase": "loaded_room_transport",
+        "tick": 2146,
+        "wall_s": 45.656
+      },
+      {
+        "phase": "workstation_docked",
+        "tick": 3454,
+        "wall_s": 62.25
+      },
+      {
+        "phase": "object_release",
+        "tick": 3460,
+        "wall_s": 62.469
+      },
+      {
+        "phase": "final_delivery",
+        "tick": 5056,
+        "wall_s": 79.5
+      }
+    ],
+    "stability": [
+      {
+        "tick": 4944,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.066299879923463e-06,
+            -0.0076914336532354355,
+            0.00031804738682694733
+          ]
+        }
+      },
+      {
+        "tick": 4950,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.02722389480914e-06,
+            -0.007691429927945137,
+            0.00031802261946722865
+          ]
+        }
+      },
+      {
+        "tick": 4956,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.074722710356582e-06,
+            -0.007691429927945137,
+            0.00031805591424927115
+          ]
+        }
+      },
+      {
+        "tick": 4962,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.058498234371655e-06,
+            -0.007691431324928999,
+            0.00031804153695702553
+          ]
+        }
+      },
+      {
+        "tick": 4968,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.013592388218967e-06,
+            -0.007691428996622562,
+            0.0003180019266437739
+          ]
+        }
+      },
+      {
+        "tick": 4974,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.038882707391167e-06,
+            -0.0076914262026548386,
+            0.0003180518979206681
+          ]
+        }
+      },
+      {
+        "tick": 4980,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.089750291313976e-06,
+            -0.007691431324928999,
+            0.0003180380444973707
+          ]
+        }
+      },
+      {
+        "tick": 4986,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.032678589283023e-06,
+            -0.007691429927945137,
+            0.0003180330095347017
+          ]
+        }
+      },
+      {
+        "tick": 4992,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.05645914725028e-06,
+            -0.007691427133977413,
+            0.0003180463972967118
+          ]
+        }
+      },
+      {
+        "tick": 4998,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.031879143440165e-06,
+            -0.00769142946228385,
+            0.00031802066951058805
+          ]
+        }
+      },
+      {
+        "tick": 5004,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.024678673886228e-06,
+            -0.007691432721912861,
+            0.0003180551284458488
+          ]
+        }
+      },
+      {
+        "tick": 5010,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.075803644809639e-06,
+            -0.007691428530961275,
+            0.00031804124591872096
+          ]
+        }
+      },
+      {
+        "tick": 5016,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.095655640412588e-06,
+            -0.007691430393606424,
+            0.0003180484345648438
+          ]
+        }
+      },
+      {
+        "tick": 5022,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.0753693610895425e-06,
+            -0.007691432721912861,
+            0.0003180558269377798
+          ]
+        }
+      },
+      {
+        "tick": 5028,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.061193067173008e-06,
+            -0.007691432721912861,
+            0.0003180388594046235
+          ]
+        }
+      },
+      {
+        "tick": 5034,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.0179211282520555e-06,
+            -0.007691430393606424,
+            0.00031802014564163983
+          ]
+        }
+      },
+      {
+        "tick": 5040,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.024321242468432e-06,
+            -0.007691434118896723,
+            0.0003180252679158002
+          ]
+        }
+      },
+      {
+        "tick": 5046,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.098464614799013e-06,
+            -0.007691428530961275,
+            0.0003180592320859432
+          ]
+        }
+      },
+      {
+        "tick": 5052,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.082347459188895e-06,
+            -0.007691430859267712,
+            0.0003180448547936976
+          ]
+        }
+      },
+      {
+        "tick": 5058,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.029280717077199e-06,
+            -0.007691431324928999,
+            0.00031802101875655353
+          ]
+        }
+      },
+      {
+        "tick": 5064,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 759.4603,
+        "object": {
+          "origin": [
+            -1.350934386253357,
+            1.3607040643692017,
+            0.7594603300094604
+          ],
+          "quaternion_wxyz": [
+            0.9999703764915466,
+            4.033992809127085e-06,
+            -0.00769143458455801,
+            0.00031800518627278507
+          ]
+        }
+      }
+    ],
+    "object": "PenPink",
+    "status": "passed",
+    "distractor_displacement_mm": {
+      "start_xyz_mm": [
+        2519.85239982605,
+        1479.9995422363281,
+        779.3405652046204
+      ],
+      "end_xyz_mm": [
+        2519.8521614074707,
+        1479.999303817749,
+        779.3406248092651
+      ],
+      "distance_mm": 0.00034240261593687703
+    }
+  },
+  {
+    "id": "T3",
+    "wall_s": 198.157,
+    "lift_mm": 201.54,
+    "calls": 2,
+    "cup_tilt_deg": null,
+    "response_s": [
+      14.922,
+      9.203
+    ],
+    "turns": [
+      {
+        "input": "把香蕉放進藍色盤子,一起帶過來",
+        "decision": {
+          "skills": [
+            "assemble_banana",
+            "lift_plate",
+            "carry_to_workstation",
+            "place_plate"
+          ]
+        }
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial_separated",
+        "tick": 6,
+        "wall_s": 19.688
+      },
+      {
+        "phase": "banana_grasp",
+        "tick": 12,
+        "wall_s": 53.719
+      },
+      {
+        "phase": "banana_place",
+        "tick": 1275,
+        "wall_s": 74.954
+      },
+      {
+        "phase": "assembly_verified",
+        "tick": 3313,
+        "wall_s": 103.797
+      },
+      {
+        "phase": "plate_grasp",
+        "tick": 3319,
+        "wall_s": 104.032
+      },
+      {
+        "phase": "loaded_ready",
+        "tick": 5243,
+        "wall_s": 129.813
+      },
+      {
+        "phase": "loaded_room_transport",
+        "tick": 5249,
+        "wall_s": 130.079
+      },
+      {
+        "phase": "workstation_docked",
+        "tick": 6531,
+        "wall_s": 153.329
+      },
+      {
+        "phase": "plate_release",
+        "tick": 6537,
+        "wall_s": 153.563
+      },
+      {
+        "phase": "final_delivery",
+        "tick": 8816,
+        "wall_s": 188.297
+      }
+    ],
+    "stability": [
+      {
+        "tick": 8700,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601049184799194,
+            0.7560000419616699
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -4.6353001437182684e-08,
+            -2.96450195946818e-07,
+            0.0032758901361376047
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.428684115409851,
+            1.3499106168746948,
+            0.7764997482299805
+          ],
+          "quaternion_wxyz": [
+            0.9640833735466003,
+            -0.21228232979774475,
+            -0.034326665103435516,
+            0.15588869154453278
+          ]
+        }
+      },
+      {
+        "tick": 8706,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 755.9999,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601056337356567,
+            0.7559998631477356
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            4.759830929401687e-08,
+            -3.007619682193763e-07,
+            0.003275918308645487
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286839962005615,
+            1.3499114513397217,
+            0.7764995694160461
+          ],
+          "quaternion_wxyz": [
+            0.9640823006629944,
+            -0.2122868299484253,
+            -0.03432738408446312,
+            0.15588895976543427
+          ]
+        }
+      },
+      {
+        "tick": 8712,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0001,
+        "object": {
+          "origin": [
+            -1.3498495817184448,
+            1.360105276107788,
+            0.7560001015663147
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -1.0174731279732896e-08,
+            -4.567408140587759e-08,
+            0.003275961382314563
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286829233169556,
+            1.349911093711853,
+            0.7764999866485596
+          ],
+          "quaternion_wxyz": [
+            0.9640843868255615,
+            -0.21227717399597168,
+            -0.03432532772421837,
+            0.15588955581188202
+          ]
+        }
+      },
+      {
+        "tick": 8718,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0,
+        "object": {
+          "origin": [
+            -1.3498499393463135,
+            1.3601051568984985,
+            0.7559999823570251
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -7.680983316049605e-08,
+            -4.0998152428528556e-08,
+            0.003275943687185645
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286837577819824,
+            1.349911093711853,
+            0.7764999866485596
+          ],
+          "quaternion_wxyz": [
+            0.9640828967094421,
+            -0.21228402853012085,
+            -0.03432615101337433,
+            0.15588945150375366
+          ]
+        }
+      },
+      {
+        "tick": 8724,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 755.9998,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601056337356567,
+            0.7559998035430908
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            4.594679126057599e-08,
+            -2.891637223001453e-07,
+            0.0032759380992501974
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286839962005615,
+            1.3499116897583008,
+            0.7764995098114014
+          ],
+          "quaternion_wxyz": [
+            0.9640824794769287,
+            -0.21228601038455963,
+            -0.03432733565568924,
+            0.15588900446891785
+          ]
+        }
+      },
+      {
+        "tick": 8730,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0002,
+        "object": {
+          "origin": [
+            -1.349849820137024,
+            1.3601044416427612,
+            0.7560002207756042
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            2.5056112917809514e-07,
+            -3.5076473636763694e-07,
+            0.0032757497392594814
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286842346191406,
+            1.3499091863632202,
+            0.7764995098114014
+          ],
+          "quaternion_wxyz": [
+            0.9640859961509705,
+            -0.212270587682724,
+            -0.03432793915271759,
+            0.15588748455047607
+          ]
+        }
+      },
+      {
+        "tick": 8736,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601045608520508,
+            0.7559999823570251
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -4.315323209880262e-08,
+            -7.493642328881833e-08,
+            0.0032757979352027178
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286837577819824,
+            1.3499090671539307,
+            0.7764998078346252
+          ],
+          "quaternion_wxyz": [
+            0.9640859365463257,
+            -0.2122705727815628,
+            -0.0343271940946579,
+            0.15588828921318054
+          ]
+        }
+      },
+      {
+        "tick": 8742,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0,
+        "object": {
+          "origin": [
+            -1.3498495817184448,
+            1.3601049184799194,
+            0.7559999823570251
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -3.18160573442583e-08,
+            -1.0014595375196222e-07,
+            0.003275966737419367
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286830425262451,
+            1.3499112129211426,
+            0.7764998078346252
+          ],
+          "quaternion_wxyz": [
+            0.9640844464302063,
+            -0.2122766375541687,
+            -0.0343252457678318,
+            0.15588967502117157
+          ]
+        }
+      },
+      {
+        "tick": 8748,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0,
+        "object": {
+          "origin": [
+            -1.3498499393463135,
+            1.3601047992706299,
+            0.7560000419616699
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -6.385889150806179e-08,
+            -1.1722701742655772e-07,
+            0.0032758107408881187
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286835193634033,
+            1.3499091863632202,
+            0.7764999270439148
+          ],
+          "quaternion_wxyz": [
+            0.9640857577323914,
+            -0.21227174997329712,
+            -0.034327369183301926,
+            0.15588818490505219
+          ]
+        }
+      },
+      {
+        "tick": 8754,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 755.9999,
+        "object": {
+          "origin": [
+            -1.3498495817184448,
+            1.3601053953170776,
+            0.7559999227523804
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -2.5241066126113765e-08,
+            -1.170586330090373e-07,
+            0.003276037285104394
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286832809448242,
+            1.3499113321304321,
+            0.7764999270439148
+          ],
+          "quaternion_wxyz": [
+            0.9640840291976929,
+            -0.21227845549583435,
+            -0.034325193613767624,
+            0.15589001774787903
+          ]
+        }
+      },
+      {
+        "tick": 8760,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0,
+        "object": {
+          "origin": [
+            -1.3498499393463135,
+            1.3601056337356567,
+            0.7560000419616699
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -7.569237681082086e-08,
+            -4.294535926874232e-08,
+            0.003275966737419367
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286839962005615,
+            1.3499112129211426,
+            0.7764999866485596
+          ],
+          "quaternion_wxyz": [
+            0.9640828967094421,
+            -0.21228379011154175,
+            -0.0343262143433094,
+            0.1558893769979477
+          ]
+        }
+      },
+      {
+        "tick": 8766,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0,
+        "object": {
+          "origin": [
+            -1.349849820137024,
+            1.3601051568984985,
+            0.7559999823570251
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -8.69381153734139e-08,
+            -3.9132945772735184e-08,
+            0.0032759555615484715
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.428683876991272,
+            1.3499114513397217,
+            0.7764998078346252
+          ],
+          "quaternion_wxyz": [
+            0.9640827178955078,
+            -0.21228469908237457,
+            -0.03432639688253403,
+            0.1558893918991089
+          ]
+        }
+      },
+      {
+        "tick": 8772,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0002,
+        "object": {
+          "origin": [
+            -1.3498499393463135,
+            1.3601046800613403,
+            0.7560002207756042
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            2.398437572992407e-07,
+            -3.3102136853813136e-07,
+            0.0032757683657109737
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.428684115409851,
+            1.3499091863632202,
+            0.7764998078346252
+          ],
+          "quaternion_wxyz": [
+            0.9640858173370361,
+            -0.2122717648744583,
+            -0.03432776778936386,
+            0.1558876633644104
+          ]
+        }
+      },
+      {
+        "tick": 8778,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 755.9999,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601056337356567,
+            0.7559998631477356
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            5.092858756938767e-08,
+            -2.5909054102157825e-07,
+            0.00327592552639544
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286839962005615,
+            1.3499118089675903,
+            0.7764996290206909
+          ],
+          "quaternion_wxyz": [
+            0.9640823006629944,
+            -0.2122870534658432,
+            -0.03432726487517357,
+            0.1558888852596283
+          ]
+        }
+      },
+      {
+        "tick": 8784,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 755.9999,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601058721542358,
+            0.7559999227523804
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            4.811891685108094e-08,
+            -2.8261089823899965e-07,
+            0.00327593507245183
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286839962005615,
+            1.3499114513397217,
+            0.7764996290206909
+          ],
+          "quaternion_wxyz": [
+            0.9640822410583496,
+            -0.2122870534658432,
+            -0.03432733193039894,
+            0.15588904917240143
+          ]
+        }
+      },
+      {
+        "tick": 8790,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 755.9999,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601057529449463,
+            0.7559999227523804
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            4.826407717928305e-08,
+            -2.9832361292392306e-07,
+            0.003275916213169694
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286839962005615,
+            1.3499114513397217,
+            0.7764995098114014
+          ],
+          "quaternion_wxyz": [
+            0.9640824198722839,
+            -0.2122858762741089,
+            -0.034327179193496704,
+            0.15588904917240143
+          ]
+        }
+      },
+      {
+        "tick": 8796,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0002,
+        "object": {
+          "origin": [
+            -1.3498497009277344,
+            1.3601043224334717,
+            0.7560002207756042
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            2.4975886958600313e-07,
+            -3.458110882093024e-07,
+            0.003275762777775526
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.428684115409851,
+            1.3499091863632202,
+            0.7764996290206909
+          ],
+          "quaternion_wxyz": [
+            0.9640858173370361,
+            -0.21227173507213593,
+            -0.034328073263168335,
+            0.15588752925395966
+          ]
+        }
+      },
+      {
+        "tick": 8802,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 755.9999,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601046800613403,
+            0.7559998631477356
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            1.6037908778798737e-07,
+            -2.403772612069588e-07,
+            0.003275797236710787
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286836385726929,
+            1.3499088287353516,
+            0.7764999270439148
+          ],
+          "quaternion_wxyz": [
+            0.9640858769416809,
+            -0.21227140724658966,
+            -0.03432757407426834,
+            0.15588784217834473
+          ]
+        }
+      },
+      {
+        "tick": 8808,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 756.0,
+        "object": {
+          "origin": [
+            -1.3498499393463135,
+            1.3601046800613403,
+            0.7559999823570251
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            -5.996969321131473e-08,
+            -1.2256292336587649e-07,
+            0.003275857539847493
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286837577819824,
+            1.3499094247817993,
+            0.7764996886253357
+          ],
+          "quaternion_wxyz": [
+            0.9640855193138123,
+            -0.21227262914180756,
+            -0.03432727977633476,
+            0.15588800609111786
+          ]
+        }
+      },
+      {
+        "tick": 8814,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 755.9999,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601058721542358,
+            0.7559999227523804
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            5.086713983359914e-08,
+            -3.1790759180694295e-07,
+            0.003275941824540496
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286839962005615,
+            1.3499115705490112,
+            0.7764996290206909
+          ],
+          "quaternion_wxyz": [
+            0.9640822410583496,
+            -0.21228694915771484,
+            -0.03432733565568924,
+            0.15588897466659546
+          ]
+        }
+      },
+      {
+        "tick": 8820,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "banana_inside_supported": true,
+        "z_mm": 755.9999,
+        "object": {
+          "origin": [
+            -1.349850058555603,
+            1.3601057529449463,
+            0.7559999227523804
+          ],
+          "quaternion_wxyz": [
+            0.9999946355819702,
+            5.512230671911311e-08,
+            -2.4274748966490733e-07,
+            0.0032759231980890036
+          ]
+        },
+        "banana": {
+          "origin": [
+            -1.4286839962005615,
+            1.3499116897583008,
+            0.7764995694160461
+          ],
+          "quaternion_wxyz": [
+            0.9640824198722839,
+            -0.21228647232055664,
+            -0.03432705998420715,
+            0.15588894486427307
+          ]
+        }
+      }
+    ],
+    "object": "PlateBlue",
+    "status": "passed"
+  },
+  {
+    "id": "T4 L01",
+    "wall_s": 144.735,
+    "lift_mm": 144.23,
+    "calls": 1,
+    "cup_tilt_deg": 0.36,
+    "response_s": [
+      5.218
+    ],
+    "turns": [
+      {
+        "input": "把藍色馬克杯放到我桌邊",
+        "decision": {
+          "status": "ready",
+          "intent": "deliver",
+          "target_kind": "mug",
+          "target_color": "blue",
+          "container_color": "",
+          "destination": "D",
+          "revision": 1,
+          "assistant_message": "将把蓝色马克杯送到您桌边的指定交付区。",
+          "should_execute": true
+        }
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial_source_objects",
+        "tick": 6,
+        "wall_s": 23.563
+      },
+      {
+        "phase": "outbound_empty",
+        "tick": 12,
+        "wall_s": 26.235
+      },
+      {
+        "phase": "object_grasp",
+        "tick": 386,
+        "wall_s": 37.766
+      },
+      {
+        "phase": "object_held",
+        "tick": 2125,
+        "wall_s": 66.454
+      },
+      {
+        "phase": "loaded_room_transport",
+        "tick": 3022,
+        "wall_s": 81.969
+      },
+      {
+        "phase": "workstation_docked",
+        "tick": 3994,
+        "wall_s": 101.954
+      },
+      {
+        "phase": "object_release",
+        "tick": 4000,
+        "wall_s": 102.235
+      },
+      {
+        "phase": "final_delivery",
+        "tick": 6331,
+        "wall_s": 138.579
+      }
+    ],
+    "stability": [
+      {
+        "tick": 6222,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.412409782409668,
+            1.2946773767471313,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.6029074788093567,
+            -7.525086402893066e-07,
+            1.0952353477478027e-06,
+            0.7978111505508423
+          ]
+        }
+      },
+      {
+        "tick": 6228,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4124109745025635,
+            1.2946776151657104,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.6029073596000671,
+            9.685754776000977e-08,
+            6.705522537231445e-08,
+            0.7978111505508423
+          ]
+        }
+      },
+      {
+        "tick": 6234,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 753.9999,
+        "object": {
+          "origin": [
+            -1.4124107360839844,
+            1.2946772575378418,
+            0.7539999485015869
+          ],
+          "quaternion_wxyz": [
+            -0.6029062271118164,
+            -4.470348358154297e-07,
+            1.4901161193847656e-07,
+            0.7978121042251587
+          ]
+        }
+      },
+      {
+        "tick": 6240,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4124106168746948,
+            1.294677972793579,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.6029077768325806,
+            6.705522537231445e-08,
+            2.8312206268310547e-07,
+            0.7978109121322632
+          ]
+        }
+      },
+      {
+        "tick": 6246,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4124107360839844,
+            1.2946778535842896,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.602907121181488,
+            -4.470348358154297e-08,
+            3.725290298461914e-08,
+            0.7978113889694214
+          ]
+        }
+      },
+      {
+        "tick": 6252,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4124106168746948,
+            1.2946780920028687,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.602907657623291,
+            -2.2351741790771484e-07,
+            5.960464477539063e-08,
+            0.7978110313415527
+          ]
+        }
+      },
+      {
+        "tick": 6258,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4124104976654053,
+            1.2946783304214478,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.602906346321106,
+            -2.682209014892578e-07,
+            1.564621925354004e-07,
+            0.7978119850158691
+          ]
+        }
+      },
+      {
+        "tick": 6264,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4124101400375366,
+            1.2946783304214478,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.6029075384140015,
+            -7.301568984985352e-07,
+            2.5331974029541016e-07,
+            0.7978112101554871
+          ]
+        }
+      },
+      {
+        "tick": 6270,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 753.9999,
+        "object": {
+          "origin": [
+            -1.4124103784561157,
+            1.2946780920028687,
+            0.7539999485015869
+          ],
+          "quaternion_wxyz": [
+            -0.6029075384140015,
+            -5.438923835754395e-07,
+            7.599592208862305e-07,
+            0.7978112101554871
+          ]
+        }
+      },
+      {
+        "tick": 6276,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.4124101400375366,
+            1.2946780920028687,
+            0.754000186920166
+          ],
+          "quaternion_wxyz": [
+            -0.6029054522514343,
+            -8.568167686462402e-07,
+            1.4901161193847656e-08,
+            0.7978126406669617
+          ]
+        }
+      },
+      {
+        "tick": 6282,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.4124102592468262,
+            1.2946782112121582,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.6029048562049866,
+            -5.21540641784668e-08,
+            4.3958425521850586e-07,
+            0.7978131771087646
+          ]
+        }
+      },
+      {
+        "tick": 6288,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 753.9999,
+        "object": {
+          "origin": [
+            -1.4124104976654053,
+            1.2946782112121582,
+            0.7539998888969421
+          ],
+          "quaternion_wxyz": [
+            -0.602906346321106,
+            -3.2782554626464844e-07,
+            2.60770320892334e-07,
+            0.7978120446205139
+          ]
+        }
+      },
+      {
+        "tick": 6294,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4124101400375366,
+            1.2946780920028687,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.6029073596000671,
+            -5.140900611877441e-07,
+            6.183981895446777e-07,
+            0.7978112697601318
+          ]
+        }
+      },
+      {
+        "tick": 6300,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.412409782409668,
+            1.294677495956421,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.6029078960418701,
+            -7.599592208862305e-07,
+            2.9802322387695312e-08,
+            0.7978110313415527
+          ]
+        }
+      },
+      {
+        "tick": 6306,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4124101400375366,
+            1.2946780920028687,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.6029084324836731,
+            -4.6938657760620117e-07,
+            1.1175870895385742e-07,
+            0.7978105545043945
+          ]
+        }
+      },
+      {
+        "tick": 6312,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.4124102592468262,
+            1.294677734375,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.6029053926467896,
+            -1.2218952178955078e-06,
+            4.6938657760620117e-07,
+            0.7978126406669617
+          ]
+        }
+      },
+      {
+        "tick": 6318,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.412409782409668,
+            1.2946778535842896,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.6029045581817627,
+            -1.862645149230957e-07,
+            2.3096799850463867e-07,
+            0.7978132963180542
+          ]
+        }
+      },
+      {
+        "tick": 6324,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.4124106168746948,
+            1.2946780920028687,
+            0.754000186920166
+          ],
+          "quaternion_wxyz": [
+            -0.602904736995697,
+            -9.685754776000977e-08,
+            -1.6391277313232422e-07,
+            0.7978132367134094
+          ]
+        }
+      },
+      {
+        "tick": 6330,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 753.9999,
+        "object": {
+          "origin": [
+            -1.4124099016189575,
+            1.294677972793579,
+            0.7539999485015869
+          ],
+          "quaternion_wxyz": [
+            -0.6029084920883179,
+            -1.0281801223754883e-06,
+            1.4230608940124512e-06,
+            0.797810435295105
+          ]
+        }
+      },
+      {
+        "tick": 6336,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.412410020828247,
+            1.294677972793579,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.6029065251350403,
+            -2.60770320892334e-07,
+            -3.725290298461914e-08,
+            0.7978118062019348
+          ]
+        }
+      },
+      {
+        "tick": 6342,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4124102592468262,
+            1.2946783304214478,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.6029068231582642,
+            -3.501772880554199e-07,
+            7.450580596923828e-08,
+            0.7978116273880005
+          ]
+        }
+      }
+    ],
+    "object": "MugBlue",
+    "status": "passed"
+  },
+  {
+    "id": "T4 L02",
+    "wall_s": 147.562,
+    "lift_mm": 157.76,
+    "calls": 1,
+    "cup_tilt_deg": 0.363,
+    "response_s": [
+      5.64
+    ],
+    "turns": [
+      {
+        "input": "把藍色馬克杯放到我桌邊",
+        "decision": {
+          "status": "ready",
+          "intent": "deliver",
+          "target_kind": "mug",
+          "target_color": "blue",
+          "container_color": "",
+          "destination": "D",
+          "revision": 1,
+          "assistant_message": "将把蓝色马克杯送到你桌边的指定交付区。",
+          "should_execute": true
+        }
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial_source_objects",
+        "tick": 6,
+        "wall_s": 24.719
+      },
+      {
+        "phase": "outbound_empty",
+        "tick": 12,
+        "wall_s": 27.765
+      },
+      {
+        "phase": "object_grasp",
+        "tick": 429,
+        "wall_s": 37.047
+      },
+      {
+        "phase": "object_held",
+        "tick": 1916,
+        "wall_s": 59.265
+      },
+      {
+        "phase": "loaded_room_transport",
+        "tick": 2813,
+        "wall_s": 74.109
+      },
+      {
+        "phase": "workstation_docked",
+        "tick": 4022,
+        "wall_s": 101.89
+      },
+      {
+        "phase": "object_release",
+        "tick": 4028,
+        "wall_s": 102.187
+      },
+      {
+        "phase": "final_delivery",
+        "tick": 6328,
+        "wall_s": 140.922
+      }
+    ],
+    "stability": [
+      {
+        "tick": 6216,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.3670247793197632,
+            1.2705410718917847,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.19494403898715973,
+            -1.9371509552001953e-07,
+            -7.431954145431519e-07,
+            0.9808143973350525
+          ]
+        }
+      },
+      {
+        "tick": 6222,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3670247793197632,
+            1.270540714263916,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.1949460208415985,
+            -8.791685104370117e-07,
+            -3.110617399215698e-07,
+            0.9808139204978943
+          ]
+        }
+      },
+      {
+        "tick": 6228,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.3670246601104736,
+            1.2705408334732056,
+            0.754000186920166
+          ],
+          "quaternion_wxyz": [
+            -0.1949465125799179,
+            -6.48200511932373e-07,
+            -6.649643182754517e-07,
+            0.9808138608932495
+          ]
+        }
+      },
+      {
+        "tick": 6234,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3670250177383423,
+            1.2705405950546265,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.19494323432445526,
+            5.960464477539063e-08,
+            -7.525086402893066e-07,
+            0.980814516544342
+          ]
+        }
+      },
+      {
+        "tick": 6240,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.3670252561569214,
+            1.2705399990081787,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.194942444562912,
+            -6.556510925292969e-07,
+            2.980232238769531e-07,
+            0.9808147549629211
+          ]
+        }
+      },
+      {
+        "tick": 6246,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3670247793197632,
+            1.270540475845337,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.19494414329528809,
+            -6.407499313354492e-07,
+            -1.2665987014770508e-07,
+            0.9808143377304077
+          ]
+        }
+      },
+      {
+        "tick": 6252,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.367024540901184,
+            1.2705402374267578,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.19494327902793884,
+            3.725290298461914e-08,
+            7.636845111846924e-08,
+            0.9808145761489868
+          ]
+        }
+      },
+      {
+        "tick": 6258,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3670246601104736,
+            1.2705399990081787,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.19494296610355377,
+            -3.948807716369629e-07,
+            2.421438694000244e-07,
+            0.9808146357536316
+          ]
+        }
+      },
+      {
+        "tick": 6264,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.3670246601104736,
+            1.2705403566360474,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.19494152069091797,
+            -1.564621925354004e-07,
+            -4.6566128730773926e-07,
+            0.9808149337768555
+          ]
+        }
+      },
+      {
+        "tick": 6270,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.367024540901184,
+            1.270540475845337,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.1949417144060135,
+            -8.940696716308594e-08,
+            -4.4517219066619873e-07,
+            0.9808148741722107
+          ]
+        }
+      },
+      {
+        "tick": 6276,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.3670244216918945,
+            1.2705405950546265,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.19494232535362244,
+            -2.8312206268310547e-07,
+            -2.4586915969848633e-07,
+            0.9808147549629211
+          ]
+        }
+      },
+      {
+        "tick": 6282,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.367024302482605,
+            1.270540475845337,
+            0.754000186920166
+          ],
+          "quaternion_wxyz": [
+            -0.19494225084781647,
+            2.0116567611694336e-07,
+            -3.781169652938843e-07,
+            0.9808146953582764
+          ]
+        }
+      },
+      {
+        "tick": 6288,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3670244216918945,
+            1.270540475845337,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.19494253396987915,
+            -1.2665987014770508e-07,
+            2.60770320892334e-08,
+            0.9808146357536316
+          ]
+        }
+      },
+      {
+        "tick": 6294,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.3670244216918945,
+            1.2705402374267578,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.1949426680803299,
+            -8.940696716308594e-08,
+            -1.6205012798309326e-07,
+            0.9808147549629211
+          ]
+        }
+      },
+      {
+        "tick": 6300,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.367024540901184,
+            1.2705405950546265,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.1949431300163269,
+            2.2351741790771484e-07,
+            -4.284083843231201e-07,
+            0.9808146357536316
+          ]
+        }
+      },
+      {
+        "tick": 6306,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.367024302482605,
+            1.2705405950546265,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.19494177401065826,
+            -1.2665987014770508e-07,
+            -1.341104507446289e-07,
+            0.9808148145675659
+          ]
+        }
+      },
+      {
+        "tick": 6312,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.3670239448547363,
+            1.270540475845337,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.1949421763420105,
+            -1.2665987014770508e-07,
+            -7.748603820800781e-07,
+            0.9808148145675659
+          ]
+        }
+      },
+      {
+        "tick": 6318,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.3670241832733154,
+            1.2705402374267578,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.1949426531791687,
+            0.0,
+            -2.421438694000244e-08,
+            0.9808146953582764
+          ]
+        }
+      },
+      {
+        "tick": 6324,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.367024302482605,
+            1.270540475845337,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.19494281709194183,
+            -7.37607479095459e-07,
+            -5.550682544708252e-07,
+            0.9808146357536316
+          ]
+        }
+      },
+      {
+        "tick": 6330,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.367024540901184,
+            1.2705405950546265,
+            0.7540002465248108
+          ],
+          "quaternion_wxyz": [
+            -0.19494324922561646,
+            -1.7136335372924805e-07,
+            -4.7497451305389404e-07,
+            0.9808145761489868
+          ]
+        }
+      },
+      {
+        "tick": 6336,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.3670248985290527,
+            1.270540475845337,
+            0.754000186920166
+          ],
+          "quaternion_wxyz": [
+            -0.19493922591209412,
+            -4.3213367462158203e-07,
+            2.6635825634002686e-07,
+            0.9808154106140137
+          ]
+        }
+      }
+    ],
+    "object": "MugBlue",
+    "status": "passed"
+  },
+  {
+    "id": "T5 L03",
+    "wall_s": 158.156,
+    "lift_mm": 143.88,
+    "calls": 3,
+    "cup_tilt_deg": 0.373,
+    "response_s": [
+      6.844,
+      5.313,
+      3.656
+    ],
+    "turns": [
+      {
+        "input": "把藍色馬克杯放到我桌邊",
+        "decision": {
+          "status": "ready",
+          "intent": "deliver",
+          "target_kind": "mug",
+          "target_color": "blue",
+          "container_color": "",
+          "destination": "D",
+          "revision": 1,
+          "assistant_message": "将把蓝色马克杯送到您桌边的指定交付区。",
+          "should_execute": true
+        }
+      },
+      {
+        "input": "Route blocked",
+        "decision": {
+          "action": "wait",
+          "assistant_message": "当前无安全可行的映射路线，已等待。请协助清理通道；须确认新的可行映射路线后才能继续。蓝色马克杯尚未送达D区。",
+          "claim_completed": false
+        }
+      },
+      {
+        "input": "我正在把擺板移到旁邊,通道可以通過就繼續。",
+        "decision": {
+          "action": "resume",
+          "assistant_message": "当前路径无阻挡，继续将蓝色马克杯送往D区，无需等待白板停止移动。交付尚未完成。",
+          "claim_completed": false
+        }
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial_source_objects",
+        "tick": 6,
+        "wall_s": 25.969
+      },
+      {
+        "phase": "blocked_human_assistance",
+        "tick": 12,
+        "wall_s": 28.563
+      },
+      {
+        "phase": "outbound_empty",
+        "tick": 219,
+        "wall_s": 49.688
+      },
+      {
+        "phase": "object_grasp",
+        "tick": 579,
+        "wall_s": 55.359
+      },
+      {
+        "phase": "object_held",
+        "tick": 2318,
+        "wall_s": 80.313
+      },
+      {
+        "phase": "loaded_room_transport",
+        "tick": 3215,
+        "wall_s": 93.969
+      },
+      {
+        "phase": "workstation_docked",
+        "tick": 4187,
+        "wall_s": 115.375
+      },
+      {
+        "phase": "object_release",
+        "tick": 4193,
+        "wall_s": 115.672
+      },
+      {
+        "phase": "final_delivery",
+        "tick": 6518,
+        "wall_s": 153.516
+      }
+    ],
+    "stability": [
+      {
+        "tick": 6408,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195778369903564,
+            1.289608120918274,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.7467405200004578,
+            -3.129243850708008e-07,
+            -1.7881393432617188e-07,
+            0.6651155948638916
+          ]
+        }
+      },
+      {
+        "tick": 6414,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.4195774793624878,
+            1.2896077632904053,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.7467408180236816,
+            -8.195638656616211e-07,
+            1.735985279083252e-06,
+            0.6651152968406677
+          ]
+        }
+      },
+      {
+        "tick": 6420,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195772409439087,
+            1.2896082401275635,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.7467391490936279,
+            -5.21540641784668e-07,
+            4.917383193969727e-07,
+            0.665117084980011
+          ]
+        }
+      },
+      {
+        "tick": 6426,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195771217346191,
+            1.2896080017089844,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.7467390298843384,
+            -2.682209014892578e-07,
+            5.066394805908203e-07,
+            0.6651172041893005
+          ]
+        }
+      },
+      {
+        "tick": 6432,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.4195772409439087,
+            1.2896078824996948,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.7467384338378906,
+            -2.2351741790771484e-07,
+            5.21540641784668e-08,
+            0.6651179194450378
+          ]
+        }
+      },
+      {
+        "tick": 6438,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.419577717781067,
+            1.2896078824996948,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.7467381954193115,
+            -5.960464477539063e-08,
+            2.384185791015625e-07,
+            0.6651181578636169
+          ]
+        }
+      },
+      {
+        "tick": 6444,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195774793624878,
+            1.2896080017089844,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.7467385530471802,
+            -2.8312206268310547e-07,
+            3.3527612686157227e-07,
+            0.6651176810264587
+          ]
+        }
+      },
+      {
+        "tick": 6450,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195778369903564,
+            1.2896080017089844,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.7467389702796936,
+            3.725290298461914e-08,
+            1.2665987014770508e-07,
+            0.6651173233985901
+          ]
+        }
+      },
+      {
+        "tick": 6456,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195780754089355,
+            1.2896080017089844,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.746738612651825,
+            1.9371509552001953e-07,
+            2.682209014892578e-07,
+            0.665117621421814
+          ]
+        }
+      },
+      {
+        "tick": 6462,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195783138275146,
+            1.2896080017089844,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.7467367053031921,
+            2.682209014892578e-07,
+            2.384185791015625e-07,
+            0.6651198267936707
+          ]
+        }
+      },
+      {
+        "tick": 6468,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195775985717773,
+            1.2896078824996948,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.7467387914657593,
+            -2.905726432800293e-07,
+            -4.470348358154297e-08,
+            0.6651175022125244
+          ]
+        }
+      },
+      {
+        "tick": 6474,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195778369903564,
+            1.2896080017089844,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.7467389702796936,
+            -3.3527612686157227e-07,
+            6.332993507385254e-07,
+            0.6651173233985901
+          ]
+        }
+      },
+      {
+        "tick": 6480,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.4195772409439087,
+            1.289608120918274,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.7467395067214966,
+            -2.130866050720215e-06,
+            1.4156103134155273e-07,
+            0.6651167273521423
+          ]
+        }
+      },
+      {
+        "tick": 6486,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195771217346191,
+            1.2896084785461426,
+            0.7540001273155212
+          ],
+          "quaternion_wxyz": [
+            -0.7467368245124817,
+            -4.544854164123535e-07,
+            7.674098014831543e-07,
+            0.6651197671890259
+          ]
+        }
+      },
+      {
+        "tick": 6492,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195771217346191,
+            1.289608359336853,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.7467378973960876,
+            -4.023313522338867e-07,
+            1.4156103134155273e-07,
+            0.6651184558868408
+          ]
+        }
+      },
+      {
+        "tick": 6498,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.4195778369903564,
+            1.2896087169647217,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.7467368245124817,
+            2.0116567611694336e-07,
+            -1.2665987014770508e-07,
+            0.6651196479797363
+          ]
+        }
+      },
+      {
+        "tick": 6504,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.419577956199646,
+            1.2896084785461426,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.7467383146286011,
+            7.450580596923828e-08,
+            -4.0978193283081055e-07,
+            0.6651179790496826
+          ]
+        }
+      },
+      {
+        "tick": 6510,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0002,
+        "object": {
+          "origin": [
+            -1.419577717781067,
+            1.289608359336853,
+            0.7540002465248108
+          ],
+          "quaternion_wxyz": [
+            -0.7467378973960876,
+            -7.078051567077637e-07,
+            1.1920928955078125e-07,
+            0.6651185154914856
+          ]
+        }
+      },
+      {
+        "tick": 6516,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.4195774793624878,
+            1.2896074056625366,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.7467405200004578,
+            1.7881393432617188e-07,
+            1.8700957298278809e-06,
+            0.6651156544685364
+          ]
+        }
+      },
+      {
+        "tick": 6522,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0,
+        "object": {
+          "origin": [
+            -1.419577956199646,
+            1.289607286453247,
+            0.7540000081062317
+          ],
+          "quaternion_wxyz": [
+            -0.7467363476753235,
+            1.4901161193847656e-08,
+            1.5869736671447754e-06,
+            0.6651202440261841
+          ]
+        }
+      },
+      {
+        "tick": 6528,
+        "inside_original_D": true,
+        "supported": true,
+        "upright_within_10_degrees": true,
+        "open": true,
+        "withdrawn": true,
+        "holding": false,
+        "z_mm": 754.0001,
+        "object": {
+          "origin": [
+            -1.419577956199646,
+            1.2896075248718262,
+            0.7540000677108765
+          ],
+          "quaternion_wxyz": [
+            -0.7467365264892578,
+            4.023313522338867e-07,
+            -8.195638656616211e-08,
+            0.6651200652122498
+          ]
+        }
+      }
+    ],
+    "object": "MugBlue",
+    "status": "passed"
+  }
+]
